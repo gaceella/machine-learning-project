@@ -1,0 +1,25 @@
+filename,speaker_id,gender,age,age_group,prompt_id,device,environment,duration_sec,collected_by,consent
+S09_1_R01.wav   ,S09_1,Female,20,Young,R_01,Samsung Galaxy A07,quite room,3,Member09,yes
+S09_1_R02.wav   ,S09_1,Female,20,Young,R_02,Samsung Galaxy A07,quite room,8,Member09,yes
+S09_1_R03.wav   ,S09_1,Female,20,Young,R_03,Samsung Galaxy A07,quite room,5,Member09,yes
+S09_1_R04.wav   ,S09_1,Female,20,Young,R_04,Samsung Galaxy A07,quite room,5,Member09,yes
+S09_1_R05.wav   ,S09_1,Female,20,Young,R_05,Samsung Galaxy A07,quite room,5,Member09,yes
+S09_1_R06.wav   ,S09_1,Female,20,Young,R_06,Samsung Galaxy A07,quite room,10,Member09,yes
+S09_2_R01.wav   ,S09_2,Female,40,Senior,R_01,Tecno,quite room,5,Member09,yes
+S09_2_R02.wav   ,S09_2,Female,40,Senior,R_02,Tecno,quite room,4,Member09,yes
+S09_2_R03.wav   ,S09_2,Female,40,Senior,R_03,Tecno,quite room,6,Member09,yes
+S09_2_R04.wav   ,S09_2,Female,40,Senior,R_04,Tecno,quite room,6,Member09,yes
+S09_2_R05.wav   ,S09_2,Female,40,Senior,R_05,Tecno,quite room,4,Member09,yes
+S09_2_R06.wav   ,S09_2,Female,40,Senior,R_06,Tecno,quite room,2,Member09,yes
+S09_3_R01.wav   ,S09_3,Male,36,Mid,R_01,Tecno,quite  room,4,Member09,yes
+S09_3_R02.wav   ,S09_3,Male,36,Mid,R_02,Tecno,quite  room,2,Member09,yes
+S09_3_R03.wav   ,S09_3,Male,36,Mid,R_03,Tecno,quite  room,3,Member09,yes
+S09_3_R04.wav   ,S09_3,Male,36,Mid,R_04,Tecno,quite  room,3,Member09,yes
+S09_3_R05.wav   ,S09_3,Male,36,Mid,R_05,Tecno,quite  room,6,Member09,yes
+S09_3_R06.wav   ,S09_3,Male,36,Mid,R_06,Tecno,quite  room,6,Member09,yes
+S09_4_R01.wav   ,S09_4,Male,18,Teen,R_01,Samsung Galaxy A06,quite room,5,Member09,yes
+S09_4_R02.wav   ,S09_4,Male,18,Teen,R_02,Samsung Galaxy A06,quite room,5,Member09,yes
+S09_4_R03.wav   ,S09_4,Male,18,Teen,R_03,Samsung Galaxy A06,quite room,3,Member09,yes
+S09_4_R04.wav   ,S09_4,Male,18,Teen,R_04,Samsung Galaxy A06,quite room,4,Member09,yes
+S09_4_R05.wav   ,S09_4,Male,18,Teen,R_05,Samsung Galaxy A06,quite room,7,Member09,yes
+S09_4_R06.wav   ,S09_4,Male,18,Teen,R_06,Samsung Galaxy A06,quite room,6,Member09,yes

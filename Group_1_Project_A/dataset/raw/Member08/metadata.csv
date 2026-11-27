@@ -1,0 +1,25 @@
+﻿filename,speaker_id,gender,age,age_group,prompt_id,device,environment,duration_sec,collected_by,consent
+S08_1_R01.wav,S08_1,Female,15,Teen,R01,iPhone 13 Pro Max,quiet room,10,Member08,yes
+S08_1_R02.wav,S08_1,Female,15,Teen,R02,iPhone 13 Pro Max,quiet room,3,Member08,yes
+S08_1_R03.wav,S08_1,Female,15,Teen,R03,iPhone 13 Pro Max,quiet room,6,Member08,yes
+S08_1_R04.wav,S08_1,Female,15,Teen,R04,iPhone 13 Pro Max,quiet room,6,Member08,yes
+S08_1_R05.wav,S08_1,Female,15,Teen,R05,iPhone 13 Pro Max,quiet room,4,Member08,yes
+S08_1_R06.wav,S08_1,Female,15,Teen,R06,iPhone 13 Pro Max,quiet room,9,Member08,yes
+S08_2_R01.wav,S08_2,Male,20,Young,R01,iPhone 13 Pro Max,quiet room,12,Member08,yes
+S08_2_R02.wav,S08_2,Male,20,Young,R02,iPhone 13 Pro Max,quiet room,6,Member08,yes
+S08_2_R03.wav,S08_2,Male,20,Young,R03,iPhone 13 Pro Max,quiet room,7,Member08,yes
+S08_2_R04.wav,S08_2,Male,20,Young,R04,iPhone 13 Pro Max,quiet room,7,Member08,yes
+S08_2_R05.wav,S08_2,Male,20,Young,R05,iPhone 13 Pro Max,quiet room,5,Member08,yes
+S08_2_R06.wav,S08_2,Male,20,Young,R06,iPhone 13 Pro Max,quiet room,10,Member08,yes
+S08_3_R01.wav,S08_3,Female,31,Mid,R01,iPhone 13 Pro Max,quiet room,13,Member08,yes
+S08_3_R02.wav,S08_3,Female,31,Mid,R02,iPhone 13 Pro Max,quiet room,6,Member08,yes
+S08_3_R03.wav,S08_3,Female,31,Mid,R03,iPhone 13 Pro Max,quiet room,10,Member08,yes
+S08_3_R04.wav,S08_3,Female,31,Mid,R04,iPhone 13 Pro Max,quiet room,8,Member08,yes
+S08_3_R05.wav,S08_3,Female,31,Mid,R05,iPhone 13 Pro Max,quiet room,5,Member08,yes
+S08_3_R06.wav,S08_3,Female,31,Mid,R06,iPhone 13 Pro Max,quiet room,11,Member08,yes
+S08_4_R01.wav,S08_4,Male,51,Senior,R01,iPhone 13 Pro Max,quiet room,13,Member08,yes
+S08_4_R02.wav,S08_4,Male,51,Senior,R02,iPhone 13 Pro Max,quiet room,4,Member08,yes
+S08_4_R03.wav,S08_4,Male,51,Senior,R03,iPhone 13 Pro Max,quiet room,9,Member08,yes
+S08_4_R04.wav,S08_4,Male,51,Senior,R04,iPhone 13 Pro Max,quiet room,9,Member08,yes
+S08_4_R05.wav,S08_4,Male,51,Senior,R05,iPhone 13 Pro Max,quiet room,5,Member08,yes
+S08_4_R06.wav,S08_4,Male,51,Senior,R06,iPhone 13 Pro Max,quiet room,13,Member08,yes

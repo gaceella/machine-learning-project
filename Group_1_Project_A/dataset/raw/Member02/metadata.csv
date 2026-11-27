@@ -1,0 +1,25 @@
+﻿filename,speaker_id,gender,age,age_group,prompt_id,device,environment,duration_sec,collected_by,consent
+S02_1_R01.wav,S02_1,Female,17,Teen,R01,,quiet room,3,Member02,yes
+S02_1_R02.wav,S02_1,Female,17,Teen,R02,,quiet room,8,Member02,yes
+S02_1_R03.wav,S02_1,Female,17,Teen,R03,,quiet room,5,Member02,yes
+S02_1_R04.wav,S02_1,Female,17,Teen,R04,,quiet room,4,Member02,yes
+S02_1_R05.wav,S02_1,Female,17,Teen,R05,,quiet room,4,Member02,yes
+S02_1_R06.wav,S02_1,Female,17,Teen,R06,,quiet room,10,Member02,yes
+S02_2_R01.wav,S02_2,Male,10,Young,R01,,quiet room,1,Member02,yes
+S02_2_R02.wav,S02_2,Male,10,Young,R02,,quiet room,5,Member02,yes
+S02_2_R03.wav,S02_2,Male,10,Young,R03,,quiet room,3,Member02,yes
+S02_2_R04.wav,S02_2,Male,10,Young,R04,,quiet room,3,Member02,yes
+S02_2_R05.wav,S02_2,Male,10,Young,R05,,quiet room,8,Member02,yes
+S02_2_R06.wav,S02_2,Male,10,Young,R06,,quiet room,8,Member02,yes
+S02_3_R01.wav,S02_3,Female,49,Mid,R01,,quiet room,4,Member02,yes
+S02_3_R02.wav,S02_3,Female,49,Mid,R02,,quiet room,9,Member02,yes
+S02_3_R03.wav,S02_3,Female,49,Mid,R03,,quiet room,8,Member02,yes
+S02_3_R04.wav,S02_3,Female,49,Mid,R04,,quiet room,8,Member02,yes
+S02_3_R05.wav,S02_3,Female,49,Mid,R05,,quiet room,8,Member02,yes
+S02_3_R06.wav,S02_3,Female,49,Mid,R06,,quiet room,8,Member02,yes
+S02_4_R01.wav,S02_4,Male,50,Senior,R01,,quiet room,2,Member02,yes
+S02_4_R02.wav,S02_4,Male,50,Senior,R02,,quiet room,9,Member02,yes
+S02_4_R03.wav,S02_4,Male,50,Senior,R03,,quiet room,7,Member02,yes
+S02_4_R04.wav,S02_4,Male,50,Senior,R04,,quiet room,4,Member02,yes
+S02_4_R05.wav,S02_4,Male,50,Senior,R05,,quiet room,8,Member02,yes
+S02_4_R06.wav,S02_4,Male,50,Senior,R06,,quiet room,10,Member02,yes

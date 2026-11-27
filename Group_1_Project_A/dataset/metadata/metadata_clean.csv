@@ -1,0 +1,300 @@
+﻿filename,speaker_id,gender,age,age_group,prompt_id,device,environment,duration_sec,collected_by,consent
+S01_1_R01.wav,S01_1,Male,13,Teen,R01,iphone,quiet room,2.13,Member01,yes
+S01_1_R02.wav,S01_1,Male,13,Teen,R02,iphone,quiet room,3.75,Member01,yes
+S01_1_R03.wav,S01_1,Male,13,Teen,R03,iphone,quiet room,4.52,Member01,yes
+S01_1_R04.wav,S01_1,Male,13,Teen,R04,iphone,quiet room,4.35,Member01,yes
+S01_1_R05.wav,S01_1,Male,13,Teen,R05,iphone,quiet room,10.41,Member01,yes
+S01_1_R06.wav,S01_1,Male,13,Teen,R06,iphone,quiet room,8.45,Member01,yes
+S01_2_R01.wav,S01_2,Female,23,Young,R01,iphone,quiet room,3.07,Member01,yes
+S01_2_R02.wav,S01_2,Female,23,Young,R02,iphone,quiet room,6.4,Member01,yes
+S01_2_R03.wav,S01_2,Female,23,Young,R03,iphone,quiet room,7.51,Member01,yes
+S01_2_R04.wav,S01_2,Female,23,Young,R04,iphone,quiet room,5.03,Member01,yes
+S01_2_R05.wav,S01_2,Female,23,Young,R05,iphone,quiet room,11.01,Member01,yes
+S01_2_R06.wav,S01_2,Female,23,Young,R06,iphone,quiet room,14.25,Member01,yes
+S01_3_R01.wav,S01_3,Male,38,Mid,R01,iphone,quiet room,3.24,Member01,yes
+S01_3_R02.wav,S01_3,Male,38,Mid,R02,iphone,quiet room,11.09,Member01,yes
+S01_3_R03.wav,S01_3,Male,38,Mid,R03,iphone,quiet room,10.47,Member01,yes
+S01_3_R04.wav,S01_3,Male,38,Mid,R04,iphone,quiet room,4.82,Member01,yes
+S01_3_R05.wav,S01_3,Male,38,Mid,R05,iphone,quiet room,9.15,Member01,yes
+S01_3_R06.wav,S01_3,Male,38,Mid,R06,iphone,quiet room,9.43,Member01,yes
+S01_4_R01.wav,S01_4,Female,54,Senior,R01,android,quiet room,3.72,Member01,yes
+S01_4_R02.wav,S01_4,Female,54,Senior,R02,android,quiet room,5.32,Member01,yes
+S01_4_R03.wav,S01_4,Female,54,Senior,R03,android,quiet room,5.29,Member01,yes
+S01_4_R04.wav,S01_4,Female,54,Senior,R04,android,quiet room,5.41,Member01,yes
+S01_4_R05.wav,S01_4,Female,54,Senior,R05,android,quiet room,9.91,Member01,yes
+S01_4_R06.wav,S01_4,Female,54,Senior,R06,android,quiet room,9.8,Member01,yes
+S02_1_R01.wav,S02_1,Female,17,Teen,R01,,quiet room,3.09,Member02,yes
+S02_1_R02.wav,S02_1,Female,17,Teen,R02,,quiet room,8.15,Member02,yes
+S02_1_R03.wav,S02_1,Female,17,Teen,R03,,quiet room,5.07,Member02,yes
+S02_1_R04.wav,S02_1,Female,17,Teen,R04,,quiet room,4.85,Member02,yes
+S02_1_R05.wav,S02_1,Female,17,Teen,R05,,quiet room,10.87,Member02,yes
+S02_1_R06.wav,S02_1,Female,17,Teen,R06,,quiet room,11.41,Member02,yes
+S02_2_R01.wav,S02_2,Male,10,Teen,R01,,quiet room,1.17,Member02,yes
+S02_2_R02.wav,S02_2,Male,10,Teen,R02,,quiet room,5.23,Member02,yes
+S02_2_R03.wav,S02_2,Male,10,Teen,R03,,quiet room,3.33,Member02,yes
+S02_2_R04.wav,S02_2,Male,10,Teen,R04,,quiet room,3.29,Member02,yes
+S02_2_R05.wav,S02_2,Male,10,Teen,R05,,quiet room,8.61,Member02,yes
+S02_2_R06.wav,S02_2,Male,10,Teen,R06,,quiet room,8.97,Member02,yes
+S02_3_R01.wav,S02_3,Female,49,Mid,R01,,quiet room,4.33,Member02,yes
+S02_3_R02.wav,S02_3,Female,49,Mid,R02,,quiet room,9.55,Member02,yes
+S02_3_R03.wav,S02_3,Female,49,Mid,R03,,quiet room,8.77,Member02,yes
+S02_3_R04.wav,S02_3,Female,49,Mid,R04,,quiet room,8.47,Member02,yes
+S02_3_R05.wav,S02_3,Female,49,Mid,R05,,quiet room,8.49,Member02,yes
+S02_3_R06.wav,S02_3,Female,49,Mid,R06,,quiet room,8.97,Member02,yes
+S02_4_R01.wav,S02_4,Male,50,Senior,R01,,quiet room,2.35,Member02,yes
+S02_4_R02.wav,S02_4,Male,50,Senior,R02,,quiet room,9.75,Member02,yes
+S02_4_R03.wav,S02_4,Male,50,Senior,R03,,quiet room,7.81,Member02,yes
+S02_4_R04.wav,S02_4,Male,50,Senior,R04,,quiet room,4.65,Member02,yes
+S02_4_R05.wav,S02_4,Male,50,Senior,R05,,quiet room,3.87,Member02,yes
+S02_4_R06.wav,S02_4,Male,50,Senior,R06,,quiet room,3.69,Member02,yes
+S03_1_R01.wav,S03_1,Male,17,Teen,R01,Pixel 6 Pro,quiet room,5.33,Member03,yes
+S03_1_R02.wav,S03_1,Male,17,Teen,R02,Pixel 6 Pro,quiet room,9.17,Member03,yes
+S03_1_R03.wav,S03_1,Male,17,Teen,R03,Pixel 6 Pro,quiet room,6.91,Member03,yes
+S03_1_R04.wav,S03_1,Male,17,Teen,R04,Pixel 6 Pro,quiet room,4.52,Member03,yes
+S03_1_R05.wav,S03_1,Male,17,Teen,R05,Pixel 6 Pro,quiet room,4.18,Member03,yes
+S03_1_R06.wav,S03_1,Male,17,Teen,R06,Pixel 6 Pro,quiet room,10.54,Member03,yes
+S03_2_R02.wav,S03_2,Female,19,Young,R02,Pixel 6 Pro,quiet room,7.62,Member03,yes
+S03_2_R03.wav,S03_2,Female,19,Young,R03,Pixel 6 Pro,quiet room,7.66,Member03,yes
+S03_2_R04.wav,S03_2,Female,19,Young,R04,Pixel 6 Pro,quiet room,4.67,Member03,yes
+S03_2_R05.wav,S03_2,Female,19,Young,R05,Pixel 6 Pro,quiet room,4.01,Member03,yes
+S03_2_R06.wav,S03_2,Female,19,Young,R06,Pixel 6 Pro,quiet room,9.45,Member03,yes
+S03_3_R02.wav,S03_3,Male,41,Mid,R02,Pixel 6 Pro,office,9.47,Member03,yes
+S03_3_R03.wav,S03_3,Male,41,Mid,R03,Pixel 6 Pro,office,8.45,Member03,yes
+S03_3_R05.wav,S03_3,Male,41,Mid,R05,Pixel 6 Pro,office,5.33,Member03,yes
+S03_3_R06.wav,S03_3,Male,41,Mid,R06,Pixel 6 Pro,office,3.63,Member03,yes
+S03_4_R01.wav,S03_4,Female,51,Senior,R01,Pixel 6 Pro,office,3.67,Member03,yes
+S03_4_R02.wav,S03_4,Female,51,Senior,R02,Pixel 6 Pro,office,9.74,Member03,yes
+S03_4_R03.wav,S03_4,Female,51,Senior,R03,Pixel 6 Pro,office,7.47,Member03,yes
+S03_4_R04.wav,S03_4,Female,51,Senior,R04,Pixel 6 Pro,office,4.01,Member03,yes
+S03_4_R05.wav,S03_4,Female,51,Senior,R05,Pixel 6 Pro,office,4.01,Member03,yes
+S03_4_R06.wav,S03_4,Female,51,Senior,R06,Pixel 6 Pro,office,4.61,Member03,yes
+S04_1_R01.wav,S04_1,Female,14,Teen,R01,Samsung Galaxy A05s,quiet room,2.08,Member04,yes
+S04_1_R02.wav,S04_1,Female,14,Teen,R02,Samsung Galaxy A05s,quiet room,7.04,Member04,yes
+S04_1_R03.wav,S04_1,Female,14,Teen,R03,Samsung Galaxy A05s,quiet room,5.76,Member04,yes
+S04_1_R04.wav,S04_1,Female,14,Teen,R04,Samsung Galaxy A05s,quiet room,3.36,Member04,yes
+S04_1_R05.wav,S04_1,Female,14,Teen,R05,Samsung Galaxy A05s,quiet room,12.95,Member04,yes
+S04_1_R06.wav,S04_1,Female,14,Teen,R06,Samsung Galaxy A05s,quiet room,9.67,Member04,yes
+S04_2_R01.wav,S04_2,Male,21,Young,R01,Samsung Galaxy A05s,quiet room,4.67,Member04,yes
+S04_2_R02.wav,S04_2,Male,21,Young,R02,Samsung Galaxy A05s,quiet room,8.9,Member04,yes
+S04_2_R03.wav,S04_2,Male,21,Young,R03,Samsung Galaxy A05s,quiet room,5.5,Member04,yes
+S04_2_R04.wav,S04_2,Male,21,Young,R04,Samsung Galaxy A05s,quiet room,4.03,Member04,yes
+S04_2_R05.wav,S04_2,Male,21,Young,R05,Samsung Galaxy A05s,quiet room,8.0,Member04,yes
+S04_2_R06.wav,S04_2,Male,21,Young,R06,Samsung Galaxy A05s,quiet room,7.36,Member04,yes
+S04_3_R01.wav,S04_3,Female,42,Mid,R01,Samsung Galaxy A05s,quiet room,2.24,Member04,yes
+S04_3_R02.wav,S04_3,Female,42,Mid,R02,Samsung Galaxy A05s,quiet room,7.99,Member04,yes
+S04_3_R03.wav,S04_3,Female,42,Mid,R03,Samsung Galaxy A05s,quiet room,6.64,Member04,yes
+S04_3_R04.wav,S04_3,Female,42,Mid,R04,Samsung Galaxy A05s,quiet room,3.6,Member04,yes
+S04_3_R05.wav,S04_3,Female,42,Mid,R05,Samsung Galaxy A05s,quiet room,10.71,Member04,yes
+S04_3_R06.wav,S04_3,Female,42,Mid,R06,Samsung Galaxy A05s,quiet room,13.83,Member04,yes
+S04_4_R01.wav,S04_4,Male,58,Senior,R01,Samsung Galaxy A05s,quiet room,2.32,Member04,yes
+S04_4_R03.wav,S04_4,Male,58,Senior,R03,Samsung Galaxy A05s,quiet room,7.76,Member04,yes
+S04_4_R04.wav,S04_4,Male,58,Senior,R04,Samsung Galaxy A05s,quiet room,3.6,Member04,yes
+S04_4_R05.wav,S04_4,Male,58,Senior,R05,Samsung Galaxy A05s,quiet room,12.72,Member04,yes
+S04_4_R06.wav,S04_4,Male,58,Senior,R06,Samsung Galaxy A05s,quiet room,10.24,Member04,yes
+S05_1_R01.wav,S05_1,Male,15,Teen,R01,iPhone 13 Pro Max,quiet room,5.55,Member05,yes
+S05_1_R02.wav,S05_1,Male,15,Teen,R02,iPhone 13 Pro Max,quiet room,5.76,Member05,yes
+S05_1_R03.wav,S05_1,Male,15,Teen,R03,iPhone 13 Pro Max,quiet room,5.55,Member05,yes
+S05_1_R04.wav,S05_1,Male,15,Teen,R04,iPhone 13 Pro Max,quiet room,4.35,Member05,yes
+S05_1_R05.wav,S05_1,Male,15,Teen,R05,iPhone 13 Pro Max,quiet room,8.7,Member05,yes
+S05_1_R06.wav,S05_1,Male,15,Teen,R06,iPhone 13 Pro Max,quiet room,10.03,Member05,yes
+S05_2_R01.wav,S05_2,Female,20,Young,R01,iPhone 13 Pro Max,quiet room,5.99,Member05,yes
+S05_2_R02.wav,S05_2,Female,20,Young,R02,iPhone 13 Pro Max,quiet room,6.53,Member05,yes
+S05_2_R03.wav,S05_2,Female,20,Young,R03,iPhone 13 Pro Max,quiet room,6.69,Member05,yes
+S05_2_R04.wav,S05_2,Female,20,Young,R04,iPhone 13 Pro Max,quiet room,4.71,Member05,yes
+S05_2_R05.wav,S05_2,Female,20,Young,R05,iPhone 13 Pro Max,quiet room,9.54,Member05,yes
+S05_2_R06.wav,S05_2,Female,20,Young,R06,iPhone 13 Pro Max,quiet room,12.22,Member05,yes
+S05_3_R01.wav,S05_3,Male,31,Mid,R01,iPhone 13 Pro Max,quiet room,5.53,Member05,yes
+S05_3_R02.wav,S05_3,Male,31,Mid,R02,iPhone 13 Pro Max,quiet room,10.2,Member05,yes
+S05_3_R03.wav,S05_3,Male,31,Mid,R03,iPhone 13 Pro Max,quiet room,7.68,Member05,yes
+S05_3_R04.wav,S05_3,Male,31,Mid,R04,iPhone 13 Pro Max,quiet room,4.93,Member05,yes
+S05_3_R05.wav,S05_3,Male,31,Mid,R05,iPhone 13 Pro Max,quiet room,10.58,Member05,yes
+S05_3_R06.wav,S05_3,Male,31,Mid,R06,iPhone 13 Pro Max,quiet room,13.1,Member05,yes
+S05_4_R01.wav,S05_4,Female,51,Senior,R01,iPhone 13 Pro Max,quiet room,3.9,Member05,yes
+S05_4_R02.wav,S05_4,Female,51,Senior,R02,iPhone 13 Pro Max,quiet room,8.94,Member05,yes
+S05_4_R03.wav,S05_4,Female,51,Senior,R03,iPhone 13 Pro Max,quiet room,8.73,Member05,yes
+S05_4_R04.wav,S05_4,Female,51,Senior,R04,iPhone 13 Pro Max,quiet room,5.38,Member05,yes
+S05_4_R05.wav,S05_4,Female,51,Senior,R05,iPhone 13 Pro Max,quiet room,12.99,Member05,yes
+S05_4_R06.wav,S05_4,Female,51,Senior,R06,iPhone 13 Pro Max,quiet room,13.06,Member05,yes
+S06_1_R01.wav,S06_1,Female,16,Teen,R01,Samsung Galaxy A03,quiet room,4.73,Member06,yes
+S06_1_R02.wav,S06_1,Female,16,Teen,R02,Samsung Galaxy A03,quiet room,10.09,Member06,yes
+S06_1_R03.wav,S06_1,Female,16,Teen,R03,Samsung Galaxy A03,quiet room,6.81,Member06,yes
+S06_1_R04.wav,S06_1,Female,16,Teen,R04,Samsung Galaxy A03,quiet room,4.63,Member06,yes
+S06_1_R05.wav,S06_1,Female,16,Teen,R05,Samsung Galaxy A03,quiet room,8.77,Member06,yes
+S06_1_R06.wav,S06_1,Female,16,Teen,R06,Samsung Galaxy A03,quiet room,19.05,Member06,yes
+S06_2_R01.wav,S06_2,Male,22,Young,R01,Infinix Note10,quiet room,3.31,Member06,yes
+S06_2_R02.wav,S06_2,Male,22,Young,R02,Infinix Note10,quiet room,7.87,Member06,yes
+S06_2_R03.wav,S06_2,Male,22,Young,R03,Infinix Note10,quiet room,6.03,Member06,yes
+S06_2_R04.wav,S06_2,Male,22,Young,R04,Infinix Note10,quiet room,5.21,Member06,yes
+S06_2_R05.wav,S06_2,Male,22,Young,R05,Infinix Note10,quiet room,11.63,Member06,yes
+S06_2_R06.wav,S06_2,Male,22,Young,R06,Infinix Note10,quiet room,11.43,Member06,yes
+S06_3_R01.wav,S06_3,Female,30,Mid,R01,Samsung Galaxy A45 5G,quiet room,3.95,Member06,yes
+S06_3_R02.wav,S06_3,Female,30,Mid,R02,Samsung Galaxy A45 5G,quiet room,7.83,Member06,yes
+S06_3_R03.wav,S06_3,Female,30,Mid,R03,Samsung Galaxy A45 5G,quiet room,6.39,Member06,yes
+S06_3_R04.wav,S06_3,Female,30,Mid,R04,Samsung Galaxy A45 5G,quiet room,5.25,Member06,yes
+S06_3_R05.wav,S06_3,Female,30,Mid,R05,Samsung Galaxy A45 5G,quiet room,8.43,Member06,yes
+S06_3_R06.wav,S06_3,Female,30,Mid,R06,Samsung Galaxy A45 5G,quiet room,9.17,Member06,yes
+S06_4_R01.wav,S06_4,Male,73,Senior,R01,Vivo Y27,sitting area,5.63,Member06,yes
+S06_4_R02.wav,S06_4,Male,73,Senior,R02,Vivo Y27,sitting area,8.15,Member06,yes
+S06_4_R03.wav,S06_4,Male,73,Senior,R03,Vivo Y27,sitting area,8.04,Member06,yes
+S06_4_R04.wav,S06_4,Male,73,Senior,R04,Vivo Y27,sitting area,5.63,Member06,yes
+S06_4_R05.wav,S06_4,Male,73,Senior,R05,Vivo Y27,sitting area,12.03,Member06,yes
+S06_4_R06.wav,S06_4,Male,73,Senior,R06,Vivo Y27,sitting area,12.22,Member06,yes
+S07_1_R01.wav,S07_1,Male,10,Teen,R01,Ipad 10th Generation,quiet room,4.25,Member07,yes
+S07_1_R02.wav,S07_1,Male,10,Teen,R02,Ipad 10th Generation,quiet room,8.34,Member07,yes
+S07_1_R03.wav,S07_1,Male,10,Teen,R03,Ipad 10th Generation,quiet room,6.83,Member07,yes
+S07_1_R04.wav,S07_1,Male,10,Teen,R04,Ipad 10th Generation,quiet room,6.06,Member07,yes
+S07_1_R05.wav,S07_1,Male,10,Teen,R05,Ipad 10th Generation,quiet room,9.73,Member07,yes
+S07_1_R06.wav,S07_1,Male,10,Teen,R06,Ipad 10th Generation,quiet room,8.55,Member07,yes
+S07_2_R01.wav,S07_2,Female,25,Young,R01,Pixel 7,quiet room,4.39,Member07,yes
+S07_2_R02.wav,S07_2,Female,25,Young,R02,Pixel 7,quiet room,5.97,Member07,yes
+S07_2_R03.wav,S07_2,Female,25,Young,R03,Pixel 7,quiet room,5.72,Member07,yes
+S07_2_R04.wav,S07_2,Female,25,Young,R04,Pixel 7,quiet room,5.33,Member07,yes
+S07_2_R05.wav,S07_2,Female,25,Young,R05,Pixel 7,quiet room,6.44,Member07,yes
+S07_2_R06.wav,S07_2,Female,25,Young,R06,Pixel 7,quiet room,8.28,Member07,yes
+S07_3_R01.wav,S07_3,Male,32,Mid,R01,Pixel 7,quiet room,4.44,Member07,yes
+S07_3_R02.wav,S07_3,Male,32,Mid,R02,Pixel 7,quiet room,6.19,Member07,yes
+S07_3_R03.wav,S07_3,Male,32,Mid,R03,Pixel 7,quiet room,5.59,Member07,yes
+S07_3_R04.wav,S07_3,Male,32,Mid,R04,Pixel 7,quiet room,6.57,Member07,yes
+S07_3_R05.wav,S07_3,Male,32,Mid,R05,Pixel 7,quiet room,6.44,Member07,yes
+S07_3_R06.wav,S07_3,Male,32,Mid,R06,Pixel 7,quiet room,6.74,Member07,yes
+S07_4_R01.wav,S07_4,Female,52,Senior,R01,Pixel 7,quiet room,4.14,Member07,yes
+S07_4_R02.wav,S07_4,Female,52,Senior,R02,Pixel 7,quiet room,7.0,Member07,yes
+S07_4_R03.wav,S07_4,Female,52,Senior,R03,Pixel 7,quiet room,5.89,Member07,yes
+S07_4_R04.wav,S07_4,Female,52,Senior,R04,Pixel 7,quiet room,6.49,Member07,yes
+S07_4_R05.wav,S07_4,Female,52,Senior,R05,Pixel 7,quiet room,9.56,Member07,yes
+S07_4_R06.wav,S07_4,Female,52,Senior,R06,Pixel 7,quiet room,10.11,Member07,yes
+S08_1_R01.wav,S08_1,Female,15,Teen,R01,iPhone 13 Pro Max,quiet room,3.77,Member08,yes
+S08_1_R03.wav,S08_1,Female,15,Teen,R03,iPhone 13 Pro Max,quiet room,6.59,Member08,yes
+S08_1_R04.wav,S08_1,Female,15,Teen,R04,iPhone 13 Pro Max,quiet room,5.47,Member08,yes
+S08_1_R05.wav,S08_1,Female,15,Teen,R05,iPhone 13 Pro Max,quiet room,4.83,Member08,yes
+S08_1_R06.wav,S08_1,Female,15,Teen,R06,iPhone 13 Pro Max,quiet room,3.77,Member08,yes
+S08_2_R02.wav,S08_2,Male,20,Young,R02,iPhone 13 Pro Max,quiet room,6.49,Member08,yes
+S08_2_R03.wav,S08_2,Male,20,Young,R03,iPhone 13 Pro Max,quiet room,6.37,Member08,yes
+S08_2_R04.wav,S08_2,Male,20,Young,R04,iPhone 13 Pro Max,quiet room,3.99,Member08,yes
+S08_2_R05.wav,S08_2,Male,20,Young,R05,iPhone 13 Pro Max,quiet room,4.15,Member08,yes
+S08_2_R06.wav,S08_2,Male,20,Young,R06,iPhone 13 Pro Max,quiet room,5.51,Member08,yes
+S08_3_R02.wav,S08_3,Female,31,Mid,R02,iPhone 13 Pro Max,quiet room,7.27,Member08,yes
+S08_3_R03.wav,S08_3,Female,31,Mid,R03,iPhone 13 Pro Max,quiet room,6.39,Member08,yes
+S08_3_R04.wav,S08_3,Female,31,Mid,R04,iPhone 13 Pro Max,quiet room,5.31,Member08,yes
+S08_3_R05.wav,S08_3,Female,31,Mid,R05,iPhone 13 Pro Max,quiet room,4.39,Member08,yes
+S08_3_R06.wav,S08_3,Female,31,Mid,R06,iPhone 13 Pro Max,quiet room,3.49,Member08,yes
+S08_4_R01.wav,S08_4,Male,51,Senior,R01,iPhone 13 Pro Max,quiet room,2.07,Member08,yes
+S08_4_R02.wav,S08_4,Male,51,Senior,R02,iPhone 13 Pro Max,quiet room,10.01,Member08,yes
+S08_4_R03.wav,S08_4,Male,51,Senior,R03,iPhone 13 Pro Max,quiet room,8.01,Member08,yes
+S08_4_R04.wav,S08_4,Male,51,Senior,R04,iPhone 13 Pro Max,quiet room,6.41,Member08,yes
+S08_4_R05.wav,S08_4,Male,51,Senior,R05,iPhone 13 Pro Max,quiet room,10.43,Member08,yes
+S08_4_R06.wav,S08_4,Male,51,Senior,R06,iPhone 13 Pro Max,quiet room,9.11,Member08,yes
+S09_1_R01.wav,S09_1,Female,20,Young,R01,Samsung Galaxy A07,quiet room,3.01,Member09,yes
+S09_1_R02.wav,S09_1,Female,20,Young,R02,Samsung Galaxy A07,quiet room,8.68,Member09,yes
+S09_1_R03.wav,S09_1,Female,20,Young,R03,Samsung Galaxy A07,quiet room,5.74,Member09,yes
+S09_1_R04.wav,S09_1,Female,20,Young,R04,Samsung Galaxy A07,quiet room,5.72,Member09,yes
+S09_1_R05.wav,S09_1,Female,20,Young,R05,Samsung Galaxy A07,quiet room,5.08,Member09,yes
+S09_1_R06.wav,S09_1,Female,20,Young,R06,Samsung Galaxy A07,quiet room,10.52,Member09,yes
+S09_2_R01.wav,S09_2,Female,40,Mid,R01,Tecno,quiet room,5.87,Member09,yes
+S09_2_R02.wav,S09_2,Female,40,Mid,R02,Tecno,quiet room,4.27,Member09,yes
+S09_2_R03.wav,S09_2,Female,40,Mid,R03,Tecno,quiet room,6.52,Member09,yes
+S09_2_R04.wav,S09_2,Female,40,Mid,R04,Tecno,quiet room,6.41,Member09,yes
+S09_2_R05.wav,S09_2,Female,40,Mid,R05,Tecno,quiet room,4.11,Member09,yes
+S09_2_R06.wav,S09_2,Female,40,Mid,R06,Tecno,quiet room,2.95,Member09,yes
+S09_3_R01.wav,S09_3,Male,36,Mid,R01,Tecno,quiet room,4.57,Member09,yes
+S09_3_R02.wav,S09_3,Male,36,Mid,R02,Tecno,quiet room,2.21,Member09,yes
+S09_3_R03.wav,S09_3,Male,36,Mid,R03,Tecno,quiet room,3.27,Member09,yes
+S09_3_R04.wav,S09_3,Male,36,Mid,R04,Tecno,quiet room,3.6,Member09,yes
+S09_3_R05.wav,S09_3,Male,36,Mid,R05,Tecno,quiet room,6.39,Member09,yes
+S09_3_R06.wav,S09_3,Male,36,Mid,R06,Tecno,quiet room,6.25,Member09,yes
+S09_4_R01.wav,S09_4,Male,18,Young,R01,Samsung Galaxy A06,quiet room,5.18,Member09,yes
+S09_4_R02.wav,S09_4,Male,18,Young,R02,Samsung Galaxy A06,quiet room,5.44,Member09,yes
+S09_4_R03.wav,S09_4,Male,18,Young,R03,Samsung Galaxy A06,quiet room,3.39,Member09,yes
+S09_4_R04.wav,S09_4,Male,18,Young,R04,Samsung Galaxy A06,quiet room,4.22,Member09,yes
+S09_4_R05.wav,S09_4,Male,18,Young,R05,Samsung Galaxy A06,quiet room,7.81,Member09,yes
+S09_4_R06.wav,S09_4,Male,18,Young,R06,Samsung Galaxy A06,quiet room,6.59,Member09,yes
+S10_1_R01.wav,S10_1,Female,17,Teen,R01,Pixel 6 Pro,quiet room,3.37,Member10,yes
+S10_1_R02.wav,S10_1,Female,17,Teen,R02,Pixel 6 Pro,quiet room,7.51,Member10,yes
+S10_1_R03.wav,S10_1,Female,17,Teen,R03,Pixel 6 Pro,quiet room,8.06,Member10,yes
+S10_1_R04.wav,S10_1,Female,17,Teen,R04,Pixel 6 Pro,quiet room,4.22,Member10,yes
+S10_1_R05.wav,S10_1,Female,17,Teen,R05,Pixel 6 Pro,quiet room,5.03,Member10,yes
+S10_1_R06.wav,S10_1,Female,17,Teen,R06,Pixel 6 Pro,quiet room,6.1,Member10,yes
+S10_2_R01.wav,S10_2,Male,19,Young,R01,iPhone 11,quiet room,5.46,Member10,yes
+S10_2_R02.wav,S10_2,Male,19,Young,R02,iPhone 11,quiet room,7.42,Member10,yes
+S10_2_R03.wav,S10_2,Male,19,Young,R03,iPhone 11,quiet room,7.42,Member10,yes
+S10_2_R04.wav,S10_2,Male,19,Young,R04,iPhone 11,quiet room,4.69,Member10,yes
+S10_2_R05.wav,S10_2,Male,19,Young,R05,iPhone 11,quiet room,5.46,Member10,yes
+S10_2_R06.wav,S10_2,Male,19,Young,R06,iPhone 11,quiet room,7.34,Member10,yes
+S10_4_R01.wav,S10_4,Male,51,Senior,R01,iPhone 11,office,4.86,Member10,yes
+S10_4_R02.wav,S10_4,Male,51,Senior,R02,iPhone 11,office,8.53,Member10,yes
+S10_4_R03.wav,S10_4,Male,51,Senior,R03,iPhone 11,office,6.66,Member10,yes
+S10_4_R04.wav,S10_4,Male,51,Senior,R04,iPhone 11,office,4.44,Member10,yes
+S10_4_R05.wav,S10_4,Male,51,Senior,R05,iPhone 11,office,7.25,Member10,yes
+S10_4_R06.wav,S10_4,Male,51,Senior,R06,iPhone 11,office,9.73,Member10,yes
+S11_1_R01.wav,S11_1,Male,16,Teen,R01,Redmi 13,quiet room,2.18,Member11,yes
+S11_1_R02.wav,S11_1,Male,16,Teen,R02,Redmi 13,quiet room,6.55,Member11,yes
+S11_1_R03.wav,S11_1,Male,16,Teen,R03,Redmi 13,quiet room,5.46,Member11,yes
+S11_1_R04.wav,S11_1,Male,16,Teen,R04,Redmi 13,quiet room,3.65,Member11,yes
+S11_1_R05.wav,S11_1,Male,16,Teen,R05,Redmi 13,quiet room,6.06,Member11,yes
+S11_1_R06.wav,S11_1,Male,16,Teen,R06,Redmi 13,quiet room,5.8,Member11,yes
+S11_2_R01.wav,S11_2,Female,19,Young,R01,Redmi 19,quiet room,2.35,Member11,yes
+S11_2_R02.wav,S11_2,Female,19,Young,R02,Redmi 19,quiet room,6.66,Member11,yes
+S11_2_R03.wav,S11_2,Female,19,Young,R03,Redmi 19,quiet room,5.76,Member11,yes
+S11_2_R04.wav,S11_2,Female,19,Young,R04,Redmi 19,quiet room,3.82,Member11,yes
+S11_2_R05.wav,S11_2,Female,19,Young,R05,Redmi 19,quiet room,6.98,Member11,yes
+S11_2_R06.wav,S11_2,Female,19,Young,R06,Redmi 19,quiet room,8.15,Member11,yes
+S11_3_R01.wav,S11_3,Male,36,Mid,R01,Samsung Galaxy A45 5G,quiet class room,5.9,Member11,yes
+S11_3_R02.wav,S11_3,Male,36,Mid,R02,Samsung Galaxy A45 5G,quiet class room,10.54,Member11,yes
+S11_3_R03.wav,S11_3,Male,36,Mid,R03,Samsung Galaxy A45 5G,quiet class room,8.87,Member11,yes
+S11_3_R04.wav,S11_3,Male,36,Mid,R04,Samsung Galaxy A45 5G,quiet class room,6.9,Member11,yes
+S11_3_R05.wav,S11_3,Male,36,Mid,R05,Samsung Galaxy A45 5G,quiet class room,8.71,Member11,yes
+S11_3_R06.wav,S11_3,Male,36,Mid,R06,Samsung Galaxy A45 5G,quiet class room,11.52,Member11,yes
+S11_4_R01.wav,S11_4,Female,56,Senior,R01,Samsung Galaxy A45 5G,quiet room,3.74,Member11,yes
+S11_4_R02.wav,S11_4,Female,56,Senior,R02,Samsung Galaxy A45 5G,quiet room,6.43,Member11,yes
+S11_4_R03.wav,S11_4,Female,56,Senior,R03,Samsung Galaxy A45 5G,quiet room,6.64,Member11,yes
+S11_4_R04.wav,S11_4,Female,56,Senior,R04,Samsung Galaxy A45 5G,quiet room,5.74,Member11,yes
+S11_4_R05.wav,S11_4,Female,56,Senior,R05,Samsung Galaxy A45 5G,quiet room,6.69,Member11,yes
+S11_4_R06.wav,S11_4,Female,56,Senior,R06,Samsung Galaxy A45 5G,quiet room,9.5,Member11,yes
+S12_1_R01.wav,S12_1,Male,17,Teen,R01,Iphone 11,quiet room,4.63,Member12,yes
+S12_1_R02.wav,S12_1,Male,17,Teen,R02,Iphone 11,quiet room,5.09,Member12,yes
+S12_1_R03.wav,S12_1,Male,17,Teen,R03,Iphone 11,quiet room,5.83,Member12,yes
+S12_1_R04.wav,S12_1,Male,17,Teen,R04,Iphone 11,quiet room,5.49,Member12,yes
+S12_1_R05.wav,S12_1,Male,17,Teen,R05,Iphone 11,quiet room,9.95,Member12,yes
+S12_1_R06.wav,S12_1,Male,17,Teen,R06,Iphone 11,quiet room,11.93,Member12,yes
+S12_2_R01.wav,S12_2,Female,21,Young,R01,Samsung s25,quiet room,3.91,Member12,yes
+S12_2_R02.wav,S12_2,Female,21,Young,R02,Samsung s25,quiet room,7.27,Member12,yes
+S12_2_R03.wav,S12_2,Female,21,Young,R03,Samsung s25,quiet room,6.26,Member12,yes
+S12_2_R04.wav,S12_2,Female,21,Young,R04,Samsung s25,quiet room,5.71,Member12,yes
+S12_2_R05.wav,S12_2,Female,21,Young,R05,Samsung s25,quiet room,7.1,Member12,yes
+S12_2_R06.wav,S12_2,Female,21,Young,R06,Samsung s25,quiet room,5.74,Member12,yes
+S12_3_R01.wav,S12_3,Male,31,Mid,R01,Iphone 17 pro max,quiet room,4.91,Member12,yes
+S12_3_R02.wav,S12_3,Male,31,Mid,R02,Iphone 17 pro max,quiet room,7.89,Member12,yes
+S12_3_R03.wav,S12_3,Male,31,Mid,R03,Iphone 17 pro max,quiet room,7.09,Member12,yes
+S12_3_R04.wav,S12_3,Male,31,Mid,R04,Iphone 17 pro max,quiet room,3.89,Member12,yes
+S12_3_R05.wav,S12_3,Male,31,Mid,R05,Iphone 17 pro max,quiet room,6.35,Member12,yes
+S12_3_R06.wav,S12_3,Male,31,Mid,R06,Iphone 17 pro max,quiet room,14.49,Member12,yes
+S12_4_R01.wav,S12_4,Female,52,Senior,R01,Samsung Galaxy s22 ultra,quiet room,2.74,Member12,yes
+S12_4_R02.wav,S12_4,Female,52,Senior,R02,Samsung Galaxy s22 ultra,quiet room,4.9,Member12,yes
+S12_4_R03.wav,S12_4,Female,52,Senior,R03,Samsung Galaxy s22 ultra,quiet room,6.22,Member12,yes
+S12_4_R04.wav,S12_4,Female,52,Senior,R04,Samsung Galaxy s22 ultra,quiet room,8.42,Member12,yes
+S12_4_R05.wav,S12_4,Female,52,Senior,R05,Samsung Galaxy s22 ultra,quiet room,6.07,Member12,yes
+S12_4_R06.wav,S12_4,Female,52,Senior,R06,Samsung Galaxy s22 ultra,quiet room,8.06,Member12,yes
+S13_1_R01.wav,S13_1,Male,11,Teen,R01,huawei honor x7,quiet room,2.15,Member13,yes
+S13_1_R02.wav,S13_1,Male,11,Teen,R02,huawei honor x7,quiet room,8.37,Member13,yes
+S13_1_R03.wav,S13_1,Male,11,Teen,R03,huawei honor x7,quiet room,6.91,Member13,yes
+S13_1_R04.wav,S13_1,Male,11,Teen,R04,huawei honor x7,quiet room,5.79,Member13,yes
+S13_1_R05.wav,S13_1,Male,11,Teen,R05,huawei honor x7,quiet room,4.03,Member13,yes
+S13_1_R06.wav,S13_1,Male,11,Teen,R06,huawei honor x7,quiet room,3.93,Member13,yes
+S13_2_R01.wav,S13_2,Female,19,Young,R01,iphone 6s,quiet room,3.85,Member13,yes
+S13_2_R02.wav,S13_2,Female,19,Young,R02,iphone 6s,quiet room,6.89,Member13,yes
+S13_2_R03.wav,S13_2,Female,19,Young,R03,iphone 6s,quiet room,7.81,Member13,yes
+S13_2_R04.wav,S13_2,Female,19,Young,R04,iphone 6s,quiet room,6.13,Member13,yes
+S13_2_R05.wav,S13_2,Female,19,Young,R05,iphone 6s,quiet room,5.65,Member13,yes
+S13_2_R06.wav,S13_2,Female,19,Young,R06,iphone 6s,quiet room,7.41,Member13,yes
+S13_3_R01.wav,S13_3,Male,31,Mid,R01,Redmi note 15,quiet room,4.12,Member13,yes
+S13_3_R02.wav,S13_3,Male,31,Mid,R02,Redmi note 15,quiet room,6.4,Member13,yes
+S13_3_R03.wav,S13_3,Male,31,Mid,R03,Redmi note 15,quiet room,6.42,Member13,yes
+S13_3_R04.wav,S13_3,Male,31,Mid,R04,Redmi note 15,quiet room,4.78,Member13,yes
+S13_3_R05.wav,S13_3,Male,31,Mid,R05,Redmi note 15,quiet room,5.82,Member13,yes
+S13_3_R06.wav,S13_3,Male,31,Mid,R06,Redmi note 15,quiet room,9.17,Member13,yes
+S13_4_R01.wav,S13_4,Female,51,Senior,R01,Redmi note 15,quiet room,2.17,Member13,yes
+S13_4_R02.wav,S13_4,Female,51,Senior,R02,Redmi note 15,quiet room,8.41,Member13,yes
+S13_4_R03.wav,S13_4,Female,51,Senior,R03,Redmi note 15,quiet room,6.33,Member13,yes
+S13_4_R04.wav,S13_4,Female,51,Senior,R04,Redmi note 15,quiet room,4.23,Member13,yes
+S13_4_R05.wav,S13_4,Female,51,Senior,R05,Redmi note 15,quiet room,8.09,Member13,yes
+S13_4_R06.wav,S13_4,Female,51,Senior,R06,Redmi note 15,quiet room,9.67,Member13,yes

@@ -1,0 +1,1197 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{url}
+\usepackage{balance}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\graphicspath{{figures/}}
+
+\title{Voice-Based Gender and Age-Group Classification Using Acoustic Features and Machine Learning}
+
+\author{
+\IEEEauthorblockN{Project Group -- 13 Members}
+\IEEEauthorblockA{
+BS Artificial Intelligence\\
+National University of Computer and Emerging Sciences (FAST-NUCES)\\
+Peshawar, Pakistan\\
+Machine Learning Course Project
+}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper presents a voice-based machine-learning study for classifying speaker gender and broad age group from recordings collected by the project group. The dataset was constructed from English speech recordings gathered from volunteers rather than from a public benchmark. The final feature table contained 299 recordings from 51 speakers, represented by 46 numerical acoustic features (measurable properties of the audio), including pitch statistics, energy, zero-crossing rate, spectral descriptors, mel-frequency cepstral coefficients (MFCCs, a compact description of sound frequency patterns), and duration. To reduce speaker leakage, recordings were divided into training and testing sets by speaker: 237 clips from 40 speakers for training and 62 clips from 11 unseen speakers for testing. Five supervised approaches were evaluated separately for gender and age-group classification: Logistic Regression, Support Vector Machine (SVM), Decision Tree, Random Forest, and XGBoost. The highest gender accuracy was 70.97\%, achieved by Decision Tree, Random Forest, and XGBoost. For age-group classification, SVM and XGBoost achieved the highest accuracy of 32.26\%, indicating that this task was substantially more difficult. Principal Component Analysis (PCA) reduced the 46-dimensional feature space to 23 components while retaining 95.2\% of the variance. K-Means clustering produced weak agreement with the gender and age labels. A notebook inference pipeline and a Streamlit dashboard were also developed to predict the gender and age group of new voice recordings. The results demonstrate the feasibility of a basic acoustic classification pipeline while also showing the limitations imposed by the small speaker sample, variable recording conditions, and overlapping vocal characteristics.
+\end{abstract}
+
+\begin{IEEEkeywords}
+speaker classification, gender recognition, age-group classification, speech processing, MFCC, machine learning, PCA, K-Means
+\end{IEEEkeywords}
+
+\section*{Project Team Members}
+The project was completed collaboratively by the following 13 group members:
+\begin{table}[!t]
+\caption{Project Group Members}
+\label{tab:members}
+\centering
+\small
+\begin{tabular}{r l}
+\toprule
+\textbf{Roll Number} & \textbf{Student Name}\\
+\midrule
+22P-9013 & Abdullah Hussain\\
+24P-0007 & Warda Shahid\\
+24P-0009 & Inamullah\\
+24P-0011 & Wasiq Ahmed Khan\\
+24P-0013 & Afrasiyab Khan\\
+24P-0015 & Rabeesha Ijaz\\
+24P-0016 & Musadiq Zeb\\
+24P-0018 & Inayatullah\\
+24P-0019 & Khansa Malik\\
+24P-0021 & Zafar Ullah Khan\\
+24P-0030 & Tooba Ali Asghar\\
+24P-0041 & Muhammad Abdullah\\
+24P-3109 & Eimaan Zahra\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Introduction}
+A speech recording contains information about the sound production characteristics of a speaker. Acoustic and prosodic properties such as fundamental frequency, energy, spectral shape, and voice quality can provide cues related to perceived speaker characteristics. Previous research has studied age and gender recognition by combining acoustic and prosodic information, including MFCC-based and utterance-level representations \cite{li2013agegender}. Pitch statistics have also been investigated for gender identification \cite{shagi2022pitch}.
+
+This project develops an educational machine-learning pipeline that predicts two targets from an English voice recording: (1) gender, represented by Female and Male labels in the collected dataset, and (2) one of four broad age groups: Teen, Young, Mid, and Senior. The project uses recordings collected by the group, rather than relying on a public voice dataset. It combines handcrafted audio features with five classical supervised learning methods and includes unsupervised analysis using PCA and K-Means.
+
+In this report, an acoustic feature means a measurable property of a voice recording, such as pitch or energy. A classifier is a machine-learning model that assigns an input to one of the available categories. The report uses these terms throughout, but the main ideas are explained in simple language so that the complete process can be followed without needing advanced speech-processing knowledge.
+
+A central methodological concern is speaker leakage. Several clips were collected from each person. If clips from one person appeared in both training and testing sets, a model could partly recognize speaker-specific characteristics rather than generalize to unseen speakers. The project therefore performs the final train-test division at speaker level.
+
+Beyond comparing classifiers, the project adds two practical components that apply the trained models to recordings outside the feature table: (1) a notebook inference pipeline that converts a new recording into the same 46 features, applies the saved scaler, and predicts gender and age group; and (2) a Streamlit dashboard, Voice Studio, that lets a user upload or record a voice, view the predicted labels, inspect model performance, and train session models from a labelled feature file. These components are described in Sections~\ref{sec:newsample} and~\ref{sec:dashboard}, respectively.
+
+\section{Problem Statement and Objectives}
+The problem is to infer a speaker's dataset gender label and broad age-group label from a short English voice recording. In simple words, the system receives a voice clip and tries to predict which of the available labels best matches it. The system does not identify a person, and it does not determine an exact age. It only predicts the categories used in the project dataset. The output is therefore a machine-learning estimate and should not be treated as a verified personal fact. The task is challenging because pitch and spectral properties vary within each group and overlap across groups. Recording devices, rooms, speaking styles, prompt content, and background noise can also affect measured features.
+
+The objectives were to:
+\begin{itemize}
+\item collect and organize a group-created voice dataset with speaker-level metadata;
+\item standardize audio and extract a fixed numerical feature vector for every usable clip;
+\item explore feature distributions, missing values, correlations, and outliers;
+\item train and evaluate five supervised classifiers for both targets using a speaker-independent test split;
+\item compare model performance using accuracy, precision, recall, F1-score, and confusion matrices;
+\item examine the feature space using PCA and K-Means; and
+\item establish a workflow for applying the trained models to a new recording and presenting results through an application.
+\end{itemize}
+
+\section{Related Work}
+Davis and Mermelstein compared acoustic parameterizations for speech recognition and showed the usefulness of mel-frequency cepstral representations for retaining perceptually relevant spectral information \cite{davis1980mfcc}. MFCCs consequently became a common representation in speech-processing systems.
+
+Li, Han, and Narayanan investigated automatic speaker age and gender recognition through acoustic and prosodic information fusion. Their work combined MFCC-based and utterance-level systems with pitch, energy, and other prosodic cues, demonstrating that multiple complementary feature sources can contribute to age and gender recognition \cite{li2013agegender}. Shagi and Aji specifically examined statistical pitch features for gender identification using machine-learning methods \cite{shagi2022pitch}. These studies motivate the use of pitch statistics alongside spectral and energy features in the present project.
+
+The evaluated classifiers are established methods. Support Vector Machines construct separating decision boundaries in a feature space \cite{cortes1995svm}; Random Forests combine randomized tree predictors \cite{breiman2001rf}; and XGBoost uses a scalable gradient-boosted tree framework \cite{chen2016xgboost}. PCA is used as a linear dimensionality-reduction method \cite{jolliffe2002pca}. K-Means is a partitioning approach that assigns observations to the nearest cluster centre \cite{macqueen1967kmeans}; the silhouette coefficient provides a way to assess cluster cohesion and separation \cite{rousseeuw1987silhouette}.
+
+These earlier studies also help explain why one type of feature may not be enough. Pitch can provide useful information, but it changes with speaking style and the words being spoken. MFCCs describe the shape of the sound spectrum (how sound energy is spread across frequencies), while energy features describe how strong the signal is. Combining several feature families gives the models more information than using pitch alone.
+
+The single Decision Tree used in this project follows the classification-and-regression-tree approach, in which a tree is grown by repeatedly choosing the split that makes the resulting groups more homogeneous \cite{breiman1984cart}. Larger collections built specifically for speaker-attribute research also exist, for example a telephone-speech database annotated with speaker age and gender \cite{burkhardt2010agender} and the crowd-sourced, multilingual Common Voice corpus \cite{ardila2020commonvoice}. This project did not use such corpora; its recordings were collected locally by the group, which gives full control over the consent procedure and speaker metadata but limits the number of speakers.
+
+The present work differs from large benchmark studies in scale and scope. It uses a small, locally collected dataset and reports a speaker-disjoint evaluation. Its results should therefore be interpreted as an evaluation of this project dataset and pipeline, not as a direct comparison with published benchmark scores.
+
+\section{Dataset Description}
+\subsection{Collection Design}
+The initial collection plan assigned 13 group members four speakers each, targeting 52 speakers. Each speaker was asked to provide six short English recordings, giving a nominal target of 312 clips. The planned age groups were Teen (under 18), Young (18--29), Mid (30--49), and Senior (50 years and above). The collection plan aimed for a roughly balanced representation of the two gender labels and the four age groups.
+
+The six prompts were: (1) sustain the vowel sound ``aaaa'' for approximately 3--4 seconds; (2) count from 1 to 10; (3) recite the days of the week; (4) read ``The quick brown fox jumps over the lazy dog.''; (5) briefly describe what the speaker ate that day; and (6) describe a favourite place. The prompts combined sustained phonation, fixed/read speech, and spontaneous speech. Recordings were collected in English, preferably in a quiet environment, using phones at a suitable distance. The metadata design included filename, speaker ID, gender, age, age group, prompt ID, recording device, environment, duration, collector, and consent status. Names were not used as speaker identifiers, and guardian consent was required for participants under 18, as specified in the collection plan. Each participant's six clips were associated with the same speaker identifier while retaining a separate prompt identifier for each recording. This organization made it possible to compare different speaking styles from the same person and, importantly, to keep all recordings from one speaker together during the train--test split. The collection process therefore involved consistent file naming, linking each file with its metadata, checking recording usability, and preserving the relationship between speakers and clips throughout cleaning and modelling.
+
+The collection was organized around speakers rather than treating every audio file as an unrelated sample. This distinction is important because six recordings from the same person are likely to share voice characteristics. The speaker ID links those recordings, while the prompt ID shows which speaking activity was used. The six prompts were selected to include more than one kind of speech: a sustained vowel gives a longer steady sound, counting and weekdays provide familiar spoken sequences, the fixed sentence gives the same text to different speakers, and the final two prompts allow more natural speaking. This mixture makes the dataset more varied, although it also introduces differences in speaking content.
+
+\subsection{Final Modelling Dataset}
+The initial collection target was 312 recordings. The preparation progress report recorded 311 converted recordings after one empty recording was identified as unusable. Subsequent cleaning, duplicate review, and exclusions resulted in 299 clips from 51 speakers in the modelling notebook. This 299-clip feature table is the final dataset used for the reported experiments.
+
+\begin{table}[!t]
+\caption{Final Dataset Distribution}
+\label{tab:dataset}
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+\textbf{Category} & \textbf{Speakers} & \textbf{Clips}\\
+\midrule
+Female & 25 & 147\\
+Male & 26 & 152\\
+\midrule
+Teen & 13 & 77\\
+Young & 13 & 76\\
+Mid & 13 & 75\\
+Senior & 12 & 71\\
+\midrule
+\textbf{Total} & \textbf{51} & \textbf{299}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The difference between the planned and final totals is worth explaining. The target of 312 clips was a collection goal, not the number used automatically in training. During preparation, files were checked for whether they could be opened, whether they contained useful speech, and whether they could be linked to the correct speaker information. The modelling stage used only the 299 recordings that remained after the cleaning and review steps. This is why the results section consistently refers to 299 clips and 51 speakers.
+
+The speaker-level cross-tabulation was: Female--Mid 5, Senior 7, Teen 5, Young 8; Male--Mid 8, Senior 5, Teen 8, Young 5. Thus, the dataset was close to balanced by clip count, but the speaker counts were not perfectly balanced within every gender--age combination. Forty-five speakers contributed six clips, five speakers contributed five clips, and one speaker contributed four clips.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{dataset_distribution.png}
+\caption{Clip counts by gender and age group in the final feature dataset.}
+\label{fig:datasetdist}
+\end{figure}
+Figure~\ref{fig:datasetdist} provides a visual check of the class distribution. The bars allow the reader to compare the number of recordings in each category quickly. The counts are close, but not exactly equal. This matters because a model may find a larger class easier to predict simply because it has seen more examples of it. For this reason, the report includes macro-averaged evaluation measures in addition to accuracy.
+
+\section{Audio Preparation and Feature Extraction}
+\subsection{Audio Standardization and Quality Review}
+The raw collection included common audio formats such as WAV, M4A, MP3, OGG, AAC, and FLAC. The preparation workflow consolidated recordings, then converted usable clips to mono, 16-kHz, 16-bit WAV audio using FFmpeg. The preparation script measured actual duration and checked for clipping, very low RMS level, short duration, long silent portions, and identical converted audio using hashes. These checks generated a report; quality flags were reviewed and exclusions were managed through the exclusion list and manual listening rather than automatically deleting every flagged clip. Mono audio has one audio channel, which gives all recordings a consistent channel layout. A 16-kHz sample rate means that the audio signal is represented by 16,000 samples per second. A common sample rate makes feature extraction more consistent across files. The 16-bit setting controls the precision used to store each audio sample. These settings do not make every recording identical, but they reduce differences caused only by file format.
+
+The cleaning stage copied retained converted recordings into a clean-audio directory and produced the cleaned metadata table. Empty, copied, broken, or otherwise unsuitable recordings were excluded before feature extraction. The final feature table used in modelling contained no missing or infinite feature values, no identical feature rows, and no constant feature columns.
+
+\subsection{Feature Extraction}
+Each clean recording was loaded as mono audio at 16 kHz. The extraction script measured duration before trimming, trimmed leading and trailing silence using a 30-dB threshold, and peak-normalized the trimmed waveform. Pitch-related features were estimated with pYIN using a 60--600 Hz search range, a 1024-sample frame length, and a 256-sample hop length. The 46 numerical features were grouped as follows. A feature is a numerical measurement calculated from the waveform so that a machine-learning model can process the voice. The feature groups were selected because they describe different aspects of speech: how high or low the voice sounds, how strong it is, how quickly the waveform changes, how its frequency content is distributed, and how long the recording lasts:
+
+\begin{table}[!t]
+\caption{The 46 Extracted Audio Features}
+\label{tab:features}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{l r X}
+\toprule
+\textbf{Feature family} & \textbf{Count} & \textbf{Statistics/features}\\
+\midrule
+Pitch & 7 & Voiced fraction; mean, median, standard deviation, 5th percentile, 95th percentile, and range of $F_0$\\
+Energy & 3 & Mean, standard deviation, and maximum RMS level in dB\\
+Zero-crossing rate & 2 & Mean and standard deviation\\
+Spectral & 7 & Mean and standard deviation of centroid, bandwidth, and roll-off; mean spectral flatness\\
+MFCC & 26 & Mean and standard deviation of each of 13 MFCC coefficients\\
+Duration & 1 & Recording duration in seconds, measured before trimming\\
+\midrule
+\textbf{Total} & \textbf{46} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The MFCC representation is motivated by its established use in speech analysis \cite{davis1980mfcc}. The duration feature was measured before silence trimming, whereas the other frame-based acoustic descriptors were computed after trimming and peak normalization. Since peak normalization was applied, RMS values represent relative within-recording energy characteristics rather than the original absolute microphone recording level.
+
+Pitch (often represented by the fundamental frequency, $F_0$) describes the rate at which the vocal folds vibrate during voiced speech. The mean and median summarize its typical level, while the standard deviation and range describe how much it changes. The 5th and 95th percentiles describe lower and upper points in the observed pitch values. The voiced fraction records how much of the analysed signal was treated as voiced.
+
+RMS energy is a measure of signal strength. Zero-crossing rate counts how often the waveform changes from positive to negative or negative to positive; it can provide information about signal texture. Spectral centroid is often described as the centre of the sound spectrum, bandwidth describes its spread, roll-off marks a frequency below which most of the spectral energy is found, and spectral flatness indicates whether the spectrum is more tone-like or noise-like. MFCCs summarize the short-term spectral shape in a compact form. Using the mean and standard deviation of each MFCC gives the model information about both its average value and its variation across a recording.
+
+\section{Exploratory Data Analysis and Preprocessing}
+The final dataset contained 152 Male clips and 147 Female clips. Age-group clip counts were 77 Teen, 76 Young, 75 Mid, and 71 Senior. The mean recording duration was 6.64 seconds (standard deviation 2.69 seconds). The mean of the extracted $f_0$ feature was 183.64 Hz across all clips. The notebook reported an overall mean RMS level of $-24.73$ dB, mean zero-crossing rate of 0.10, and mean spectral centroid of 1414.08 Hz.
+
+The pitch distributions showed a general difference between the gender labels, but they also contained overlap. The notebook's age-by-gender pitch averages were 231, 211, 226, and 210 Hz for Female Teen, Young, Mid, and Senior clips, respectively, and 200, 122, 124, and 140 Hz for the corresponding Male groups. These are sample averages from this dataset, not universal reference values.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{acoustic_feature_eda.png}
+\caption{Exploratory distributions of pitch, spectral centroid, and recording duration.}
+\label{fig:eda}
+\end{figure}
+
+The correlation analysis found six feature pairs with absolute correlation above 0.90. In the displayed subset, spectral centroid and roll-off had a correlation of 0.96, while bandwidth and roll-off had a correlation of 0.91. The notebook retained the original features for supervised modelling and examined dimensionality reduction separately through PCA.
+
+No missing values, infinite values, duplicate feature rows, or constant columns were found in the final feature table. An interquartile-range (IQR) rule was used to identify potential outliers. The outliers were retained after review because several represented plausible high-pitch teenage voices; one recording was noted as potentially affected by a pitch-tracking error. This choice preserves natural variation but also means that feature-estimation errors may remain. The EDA stage also included class-count plots, histograms and box plots for pitch, spectral centroid, and duration, and a correlation heatmap. These checks helped identify label representation, feature spread and overlap, and measurements carrying similar information. They highlighted that the same acoustic feature can vary considerably between speakers within one label category. A histogram shows how often values fall within different ranges, while a box plot gives a compact view of the middle of the distribution and its spread. A correlation value describes how strongly two numerical features move together. A high positive correlation means that larger values of one feature tend to occur with larger values of the other. It does not mean that one feature causes the other. The strong correlations between some spectral measurements suggest that they partly describe related properties of the audio.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{feature_correlation.png}
+\caption{Correlation heatmap for selected acoustic features.}
+\label{fig:corr}
+\end{figure}
+
+Categorical labels were encoded as Female=0 and Male=1, and Teen=0, Young=1, Mid=2, Senior=3. The 46 numerical features were standardized using a StandardScaler fitted on the training data, then the same transformation was applied to the test data. The Logistic Regression implementation used a pipeline with scaling inside cross-validation.
+
+\section{Methodology}
+\subsection{Speaker-Independent Train-Test Split}
+The split was performed at speaker level. Speakers were grouped by gender and age group, and approximately 20\% of speakers in each group were selected for testing using random state 42, with at least one test speaker per group. All clips belonging to a selected speaker were assigned to the test set. The final split contained 40 training speakers (237 clips) and 11 test speakers (62 clips). The notebook explicitly checked the intersection of training and testing speaker IDs and reported zero shared speakers. This check is important for a fair test. If clips from the same speaker were placed in both sets, the model might benefit from already seeing that person's voice during training. Keeping each speaker in only one set makes the test more useful for checking how the model performs on people whose recordings were not used to train it.
+
+\begin{table}[!t]
+\caption{Speaker-Independent Split}
+\label{tab:split}
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+ & \textbf{Training} & \textbf{Testing}\\
+\midrule
+Speakers & 40 & 11\\
+Clips & 237 & 62\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Supervised Classification Tasks}
+Two separate classifiers were trained for each algorithm: a binary gender classifier and a four-class age-group classifier. The models evaluated were Logistic Regression, a manually implemented linear SVM, Decision Tree, Random Forest, and XGBoost. This resulted in ten supervised modelling runs in total: five algorithms for gender and the same five algorithms for age group. The two targets were treated as separate prediction problems because gender has two classes whereas age group has four. In other words, the gender model chooses between two labels, while the age model must choose between four. The same audio feature table is used for both tasks, but each model learns a different relationship between the features and its target label. The models are trained separately so that the differences between the two prediction tasks can be studied clearly. Where group-aware cross-validation was used for model selection, speaker IDs were supplied as groups so that clips from a speaker did not appear in both training and validation folds.
+
+The five algorithms approach the classification task in different ways. Logistic Regression learns a weighted relationship between the input features and the possible classes. SVM (Support Vector Machine) tries to create a boundary that separates classes with as much margin as possible. A Decision Tree makes a sequence of feature-based decisions, similar to a flowchart. Random Forest combines predictions from many decision trees, which can make its results less dependent on one individual tree. XGBoost builds a sequence of small decision trees, where later trees try to improve on errors made earlier. These short descriptions explain the main idea of each method; the exact settings used in this project are listed below.
+
+Logistic Regression used a pipeline with StandardScaler and LogisticRegression. Grid search evaluated $C \in \{0.01,0.1,1,10,100\}$ and class weights None or balanced, using four-fold StratifiedGroupKFold and macro F1 as the selection metric.
+
+The SVM was implemented as a linear margin classifier using hinge-loss updates. It used a learning rate of 0.001, regularization parameter 0.01, and 3000 epochs. The four age classes were handled with one-versus-rest classifiers. No systematic hyperparameter search for the SVM is recorded in the notebook.
+
+Decision Trees used the Gini criterion. Maximum depths of 1, 2, 3, 4, 5, 6, 8, and unlimited depth were compared using five-fold GroupKFold on the training speakers. The selected depths were 1 for gender and unlimited for age group.
+
+Random Forest used a grid of 36 parameter combinations: 100 or 300 trees; maximum depth None, 5, or 10; minimum leaf size 1, 3, or 5; and feature selection sqrt or log2. Five-fold StratifiedGroupKFold with macro F1 selected the settings. The best gender model used 100 trees, no maximum depth, log2 features, and minimum leaf size 3. The best age model used 100 trees, no maximum depth, sqrt features, and minimum leaf size 1.
+
+XGBoost used 250 estimators, maximum depth 3, learning rate 0.03, subsample 0.8, column subsampling 0.8, L2 regularization 2, random state 42, and histogram tree construction. The notebook does not show a hyperparameter search for XGBoost; these were fixed settings.
+
+\subsection{Evaluation Metrics}
+The models were evaluated on the held-out test clips using accuracy, macro-averaged precision, recall, and F1-score. Macro averages calculate the metric independently for each class and then take the unweighted mean, giving each class equal weight. Confusion matrices and class-wise classification reports were also generated. The comparison below uses macro averages consistently. Accuracy is the proportion of all predictions that are correct. Precision indicates, among the clips predicted as a class, how many truly belong to that class. Recall indicates, among the clips that truly belong to a class, how many the model successfully finds. The F1-score combines precision and recall into one measure. A macro average calculates the score for each class separately and then gives every class equal importance, even if the classes have slightly different numbers of clips. A confusion matrix is a table that shows correct predictions and the classes that were confused with one another.
+
+
+\section{Detailed Explanation of the Five Classification Models}
+This section explains why each model was selected for the project and what its code does with the extracted voice features. The purpose is not only to list the names of the algorithms, but also to connect their working steps with the actual notebook implementation. The same 46-feature input table and the same speaker-independent training and testing split were used so that the results could be compared fairly. Each algorithm was trained twice: once to predict the gender label and once to predict the age-group label. Therefore, five algorithms produced ten trained model instances in total.
+
+Before discussing the individual models, it is useful to understand the common input and output. A row in the feature table represents one recording. Its columns contain numerical measurements such as average pitch, pitch variation, energy, spectral information, MFCC values, and duration. The target column contains the correct label for that recording. During training, the model receives the feature values together with the known training label and learns a relationship between them. During prediction, it receives only the feature values of a recording and returns one of the labels. The test labels are kept separate until final evaluation, so they are not used to teach the models.
+
+The gender task has two possible outputs: Female (0) and Male (1). The age task has four possible outputs: Teen (0), Young (1), Mid (2), and Senior (3). These numbers are category codes. For example, the code 3 does not mean that the speaker is three years old; it represents the Senior category. This distinction is important because both tasks are classification tasks (choosing a category), not exact age prediction.
+
+\subsection{Logistic Regression}
+\subsubsection{Why Logistic Regression Was Used}
+Logistic Regression was included as a simple and explainable starting model. It is commonly used for classification when the input consists of numerical features and the output is a category. It gives us a useful first answer to a practical question: can the 46 extracted voice measurements separate the labels using a relatively simple decision boundary? The model is also helpful as a baseline for comparing more flexible methods such as decision trees and ensemble models.
+
+Despite the word ``regression'' in its name, Logistic Regression is used here for classification. It calculates a weighted combination of the input features and converts that score into a probability. A probability is a value between zero and one that represents the model's estimated support for a class. For gender, the model estimates the probability of the two labels and selects the class with the higher probability. For age group, the classifier handles the four available classes and selects the class with the largest estimated probability.
+
+\subsubsection{What the Code Does}
+In the notebook workflow, the Logistic Regression implementation uses a pipeline containing two main steps: \texttt{StandardScaler} and \texttt{LogisticRegression}. StandardScaler changes each feature to a common scale by subtracting its training mean and dividing by its training standard deviation. This matters because the 46 features do not naturally use the same units. Pitch is measured in hertz, duration in seconds, and other features use different numerical ranges. Without scaling, features with larger numerical values could have an unfair influence on a model that depends on weighted feature values.
+
+The scaler is placed inside the pipeline rather than being fitted once on the complete dataset. During cross-validation, each training fold learns its own scaling values, and the validation fold is transformed using those values. This avoids data leakage (information from validation data entering model training). After tuning, the selected pipeline is fitted on the training data and used to transform and classify the held-out test recordings in the same order of operations.
+
+The code uses \texttt{GridSearchCV} to compare combinations of settings. The regularization value `C` is tested at 0.01, 0.1, 1, 10, and 100, and class weighting is tested with either the default setting or `balanced`. Regularization is a control that discourages the model from relying too strongly on very large weights. A smaller `C` applies stronger regularization, while a larger `C` allows the model more freedom to fit the training data. The balanced class-weight option gives more importance to classes with fewer training examples. The search uses four-fold \texttt{StratifiedGroupKFold}, with speaker IDs supplied as groups, and selects the combination with the highest macro F1-score.
+
+After the best settings are selected, the fitted model predicts the gender and age labels for the test clips. The code calculates accuracy, precision, recall, and F1-score, creates confusion matrices and classification reports, and saves the trained pipeline using Joblib. Saving the pipeline is useful because it stores both the scaler and classifier together. When a new recording is processed later, the same learned scaling values can be applied before prediction instead of fitting a new scaler on that one recording.
+
+\subsubsection{Purpose in This Project and Interpretation}
+The purpose of Logistic Regression in this project is to provide a relatively simple reference point. If a simple weighted combination of the acoustic features performs reasonably well, this suggests that some of the class information can be represented through broad feature relationships. If a more complex model performs better, it may be using non-linear patterns or combinations of features that Logistic Regression cannot represent as easily.
+
+The model achieved 69.35\% gender accuracy and 24.19\% age-group accuracy in the reported comparison. Its gender result was close to the strongest models, while its age result was lower than the best SVM and XGBoost results. This difference suggests that a simple boundary can capture some gender-related information in the current dataset, but it has difficulty separating the four age groups. The result should be interpreted in light of the small number of independent test speakers rather than as a general performance guarantee.
+
+\subsection{Support Vector Machine (SVM)}
+\subsubsection{Why SVM Was Used}
+A Support Vector Machine was selected because it is designed to separate classes by finding a decision boundary with a large margin. The margin is the gap between the boundary and the closest training examples. A wider margin can help a classifier make decisions that are less sensitive to small changes in the training data. SVM is therefore a useful comparison with Logistic Regression: both can form a linear boundary in the feature space, but the SVM training objective focuses directly on classification margins and hinge loss.
+
+In this project, the SVM was implemented manually rather than by calling the standard scikit-learn SVM estimator. This made the main learning steps visible in the notebook. The implementation stores one weight for each input feature and one bias value. Since the project has 46 features, the weight vector contains 46 values. The bias shifts the decision boundary. For an input recording represented by vector $x$, the code calculates a score using $w^T x+b$. A score on one side of zero is assigned to one class, while a score on the other side is assigned to the other class.
+
+\subsubsection{Gender SVM: Code Operation}
+The manual SVM uses labels of -1 and +1. The code therefore converts Female (0) to -1 and Male (1) to +1 before training. It converts the scaled training and testing feature tables to NumPy arrays so that the weight calculations can be performed using vector operations. The initial weights are all zero and the initial bias is zero. The notebook sets the learning rate to 0.001, the regularization value to 0.01, and the number of training epochs to 3000. An epoch means one complete pass through the training clips.
+
+For each training clip, the code calculates its score and then calculates the margin by multiplying the score by its true -1 or +1 label. If the margin is at least one, the example is on the correct side of the margin. In that case, the update mainly keeps the weights controlled through regularization. If the margin is below one, the code applies an additional update that moves the boundary in a direction intended to improve the classification of that example. The weights and bias are updated repeatedly using the learning rate.
+
+At the end of every epoch, the code calculates the hinge-loss value. Hinge loss measures how far examples are from satisfying the required margin; a value of zero for an individual example means that it meets the margin requirement. The total loss also includes a regularization term based on the size of the weight vector. The notebook stores the loss after each epoch and plots it. The plot is a training diagnostic: a decreasing curve suggests that the optimization is reducing the objective, while a flat curve suggests that the updates have become small or the objective has stopped changing noticeably.
+
+After training, the code calculates scores for the training and test clips. Scores greater than or equal to zero are converted to Male (+1), while negative scores are converted to Female (-1). Before using the common evaluation functions, the predictions are converted back to the project codes 1 and 0. The notebook then produces a prediction table, accuracy, a confusion matrix, and a classification report. It also calculates margins for training examples and marks examples with a margin near one or below as possible support vectors. In this manual implementation, the support-vector check uses a tolerance of 0.1 around the margin boundary.
+
+\subsubsection{Age-Group SVM: One-versus-Rest Approach}
+The basic manual SVM separates two classes, but the age task contains four groups. The notebook handles this using a one-versus-rest approach. This means that four separate binary SVM classifiers are trained. The first classifier treats Teen as positive and all other groups as negative. The second treats Young as positive and the other three groups as negative. The third treats Mid as positive, and the fourth treats Senior as positive.
+
+The code creates a separate weight vector and bias for each of the four classifiers. It uses the same learning rate, regularization value, and 3000 epochs as the gender implementation. Each classifier runs through the training data and stores its own loss history. For a test clip, all four classifiers calculate a score. The code selects the age group whose classifier returns the highest score. In this way, four binary decisions are combined into one four-class prediction.
+
+\subsubsection{Purpose in This Project and Interpretation}
+The purpose of SVM is to test whether a margin-based boundary can separate the acoustic patterns better than the other approaches. The manual implementation also gives the group a practical demonstration of weights, bias, margin, hinge loss, repeated updates, and support vectors. These steps connect the mathematical idea of an SVM with the actual operations performed on the 46-feature vectors.
+
+The SVM achieved 66.13\% gender accuracy and 32.26\% age-group accuracy. Its gender training accuracy was reported as 0.928, while test accuracy was 0.661. This difference shows that the model fitted the training clips much better than it performed on unseen speakers. The notebook observations indicate that some speakers with unusually high or low pitch were difficult to classify. For age group, the one-versus-rest method achieved the highest accuracy together with XGBoost, although the absolute score remained low. The SVM therefore provides a useful result for comparison, but it does not remove the limitations caused by overlapping voice characteristics and the small test-speaker sample.
+
+\subsection{Decision Tree}
+\subsubsection{Why a Decision Tree Was Used}
+A Decision Tree was selected because its decisions can be represented as a sequence of simple questions. For example, a tree may first check whether a feature is above or below a threshold and then follow one branch or the other. This structure is easier to inspect than a long list of model weights. It also allows the project to explore whether combinations of pitch, energy, spectral, and MFCC features can form useful rules for the two classification tasks.
+
+A tree divides the training examples into smaller groups. At each split, it chooses a feature and a threshold that make the resulting groups more consistent in their class labels. The notebook uses the Gini criterion. Gini impurity is a measure of how mixed the classes are in a group: a group containing examples from only one class has zero impurity, while a group containing a mixture has a higher value. The tree tries to reduce this impurity when selecting a split.
+
+\subsubsection{What the Code Does}
+The notebook imports \texttt{DecisionTreeClassifier} and uses the same prepared training features and encoded target labels as the other models. It tests a list of maximum-depth values: 1, 2, 3, 4, 5, 6, 8, and no depth limit. Maximum depth controls how many decision levels the tree can create. A shallow tree makes fewer decisions and is easier to understand, but it may be too simple to capture the patterns. A very deep tree can create many narrow rules and may memorize individual training examples.
+
+For every depth, the code fits a tree on the training features, calculates training accuracy, and evaluates it using five-fold `GroupKFold` cross-validation with speaker IDs as groups. The code also records the number of leaf nodes. A leaf is an endpoint of the tree where a final class prediction is made. Comparing the cross-validation results helps the group choose a depth without using the held-out test set to make that choice. The selected depth was 1 for gender and unlimited for age group, according to the recorded notebook results.
+
+After selecting the depth, the code creates separate gender and age Decision Tree models and fits each one on the training set. The fitted models predict the test set. The notebook calculates evaluation metrics, produces confusion matrices and classification reports, and preserves the generated predictions for the final comparison. The tree can also be visualized using \texttt{plot\_tree}, which displays the feature and threshold used at each split, the class counts, and the final prediction at each leaf.
+
+
+
+\subsubsection{Purpose in This Project and Interpretation}
+The Decision Tree serves two purposes. First, it provides a model whose decision process can be examined as a set of feature-based questions. Second, it gives a comparison with ensemble methods that combine many trees. A single tree is useful for understanding the type of rules that may be learned, but it can be sensitive to small changes in the training data.
+
+The model achieved 70.97\% gender accuracy and 22.58\% age-group accuracy. Its gender result was tied with Random Forest and XGBoost for the highest reported accuracy. Its age-group result was the lowest of the five models. The separate Random Forest notebook experiment also trained one unrestricted reference tree and observed perfect training accuracy but much lower test accuracy. That reference experiment illustrates overfitting (learning the training examples too closely instead of generalizing to new speakers). It should not be confused with the tuned Decision Tree model used in the five-model comparison. Overall, the Decision Tree shows that simple feature thresholds can be useful for gender classification in this dataset, but a single tree did not provide strong age-group separation.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{decision_tree_confusion_matrices.png}
+\caption{Decision Tree confusion matrices for gender and age-group classification.}
+\label{fig:dtcm}
+\end{figure*}
+
+\subsection{Random Forest}
+\subsubsection{Why Random Forest Was Used}
+Random Forest was included to reduce the instability that can occur when a single decision tree is trained on a small dataset. It is an ensemble method, meaning that it combines predictions from multiple models. In a Random Forest, many decision trees are trained with variation in the training samples and in the features considered at each split. Their predictions are then combined, usually through majority voting for classification. The idea is that the combined result may be more stable than relying on one tree alone.
+
+This model is suitable for the project because the voice dataset contains different kinds of features and possible non-linear relationships. A tree can learn that one feature is useful only under certain conditions created by another feature. The forest can combine many such rules. It also provides feature-importance values, which the notebook uses to examine which acoustic measurements contributed most to the fitted trees.
+
+\subsubsection{What the Code Does}
+The notebook first checks the target labels and calculates a simple majority-class baseline. A baseline is a basic reference result; here it predicts the most common training class for every test clip. This check helps determine whether the forest is doing more than simply repeating the most frequent label. The notebook also trains one unrestricted decision tree as a reference before building the forest. This single tree memorized the training clips, reaching training accuracy of 1.0 for both tasks, but its test accuracy was lower. This provides a practical reason to examine a group of trees rather than one tree alone.
+
+The Random Forest code uses \texttt{GridSearchCV} with a parameter grid containing 36 combinations. It tests 100 or 300 trees; maximum depth values of None, 5, or 10; minimum leaf sizes of 1, 3, or 5; and feature-selection settings of `sqrt` or `log2`. The number of estimators is the number of trees in the forest. Maximum depth limits how many levels each tree can grow. Minimum samples per leaf controls how many training clips must remain in a final leaf. The \texttt{max\_features} setting controls how many features are considered when a tree searches for its next split. These settings affect model complexity and the amount of variation between trees.
+
+The search uses five-fold \texttt{StratifiedGroupKFold} cross-validation. It preserves groups of clips from the same speaker within one fold and attempts to keep the class distribution similar across folds. The selection metric is macro F1-score, which gives each class equal importance when calculating the average. The search is run separately for gender and age group because the two targets have different numbers of classes and may favour different settings. The selected gender forest used 100 trees, no maximum depth, `log2` feature selection, and a minimum leaf size of 3. The selected age forest used 100 trees, no maximum depth, `sqrt` feature selection, and a minimum leaf size of 1.
+
+Once the best forest is selected, the code predicts the test labels and calculates accuracy, macro precision, macro recall, and macro F1-score. It also displays confusion matrices and class-wise classification reports. The notebook examines the voting process for one test clip by asking every tree for its prediction and counting the votes. In the recorded example, 66 of 100 trees voted Female and 34 voted Male, so the final forest prediction was Female. The \texttt{predict\_proba} output represented the share of votes for each class in that example.
+
+The code also reads \texttt{feature\_importances\_} from the fitted forests, sorts the values, and plots the ten most important features for each task. These values summarize how much the tree splits using a feature helped reduce Gini impurity across the forest. The notebook further compares forests with different numbers of trees using speaker-grouped cross-validation on the training data only. This experiment checks whether adding more trees improves the validation score enough to justify the additional computation.
+
+
+
+
+
+\subsubsection{Purpose in This Project and Interpretation}
+Random Forest provides a stronger tree-based comparison and helps the group understand how combining many trees affects the predictions. It also gives an additional way to inspect the input features through feature importance. In the notebook, pitch statistics such as mean, median, and pitch percentiles appear among the leading gender features. Pitch statistics also appear among the leading age features, together with MFCC and other acoustic descriptors. This supports the observation that the model uses several types of voice information, although feature importance does not prove that a feature causes a particular label.
+
+Fig.~\ref{fig:importance} presents the ten most important features for each task. For gender, the highest-ranked features are $f_0$ mean, $f_0$ median, and the 95th percentile of $f_0$. For age group, $f_0$ median, zero-crossing-rate standard deviation, and an MFCC mean feature are among the leading inputs. The ranking is not identical across the two tasks, which suggests that the fitted forests used overlapping but not completely identical acoustic information. These rankings describe this trained model and this dataset; they should not be interpreted as universal rules about every speaker.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{feature_importance.png}
+\caption{Top ten Random Forest feature-importance values for gender and age-group classification.}
+\label{fig:importance}
+\end{figure}
+
+The model achieved 70.97\% gender accuracy and 30.65\% age-group accuracy. For gender, its test score was above the majority-class baseline of approximately 0.532 and above the single-tree reference score of 0.694. The confusion matrix showed that Female clips were recalled more successfully than Male clips: Female recall was about 0.83, while Male recall was about 0.61. For age group, the model correctly classified 19 of 62 clips. Teen and Mid were its stronger age classes, while Young was particularly difficult. The model therefore improved the age result compared with the Decision Tree, but its performance remained limited.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\columnwidth]{random_forest_gender_cm.png}
+\caption{Random Forest confusion matrix for gender classification.}
+\label{fig:rfgendercm}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\columnwidth]{random_forest_age_cm.png}
+\caption{Random Forest confusion matrix for age-group classification.}
+\label{fig:rfcm}
+\end{figure}
+
+\subsection{XGBoost}
+\subsubsection{Why XGBoost Was Used}
+XGBoost was selected as another tree-based ensemble method, but it builds its trees in a different way from Random Forest. Random Forest trains many trees that contribute votes to the final answer. XGBoost uses boosting: trees are added one after another, and each new tree is trained to improve the errors made by the existing group of trees. In simple terms, the model gradually builds a stronger prediction by paying attention to patterns that earlier trees did not handle well.
+
+This approach was included to test whether a sequence of small trees could capture useful relationships in the 46 acoustic features. It provides a comparison with Random Forest because both methods use decision trees internally, but they combine them differently. The comparison is useful for observing whether one ensemble strategy is more suitable for the gender and age tasks in this particular dataset.
+
+\subsubsection{What the Code Does}
+The XGBoost section imports \texttt{XGBClassifier} and defines a shared set of parameters for the two tasks. The model uses 250 estimators, a maximum tree depth of 3, a learning rate of 0.03, row subsampling of 0.8, feature subsampling of 0.8, and an L2 regularization value of 2. The random state is set to 42, and the histogram tree method is selected for efficient split finding. The learning rate controls how much each new tree contributes to the current model. A smaller value makes each step more gradual. The maximum depth of 3 keeps individual trees relatively small, while the subsampling settings mean that each tree uses a portion of the training rows and features.
+
+For gender, the code creates an \texttt{XGBClassifier} with the \texttt{binary:logistic} objective. This objective is designed for a two-class problem and produces a binary classification output. The model is fitted using \texttt{X\_train} and \texttt{y\_train\_gender}, then used to predict \texttt{X\_test}. The code calculates accuracy and balanced accuracy and prints a classification report. Balanced accuracy is the average recall across classes, so it is useful when the class counts are not exactly equal.
+
+For age group, the code creates a separate classifier with the \texttt{multi:softprob} objective and \texttt{num\_class=4}. This tells XGBoost that the task has four possible categories. The model is fitted on the same training feature matrix but with the age-group labels. It then predicts the test age groups. The notebook calculates the same general evaluation measures and produces confusion matrices for both tasks. It also reads the feature-importance values from the trained gender and age models and displays the ten highest values. Finally, both trained XGBoost models are saved as Joblib files so that they can be reused without training them again.
+
+Unlike Logistic Regression and Random Forest, the notebook does not show a grid search for XGBoost. The listed parameter values are fixed settings used for the experiment. This distinction is important when describing the project accurately: the model was trained and evaluated, but the notebook does not document a systematic search over XGBoost parameter combinations. The same point applies to the manual SVM, whose learning settings were specified directly in the notebook.
+
+
+
+\subsubsection{Purpose in This Project and Interpretation}
+XGBoost gives the project a boosting-based model to compare with the bagging-style Random Forest. Its main purpose is to test whether sequential correction of earlier tree errors helps classification. It also provides feature-importance information and saved model files for later prediction.
+
+XGBoost achieved 70.97\% gender accuracy and 32.26\% age-group accuracy. It tied with Decision Tree and Random Forest for the best gender accuracy and tied with SVM for the best age-group accuracy. In the gender confusion matrix, 23 of 29 Female clips and 21 of 33 Male clips were correctly classified. For age group, 20 of the 62 clips were correctly classified. These results show that XGBoost was competitive in both tasks, but its age-group accuracy still indicates considerable confusion among the four groups. Since only one small speaker-independent test set was used, the small differences between model scores should not be treated as proof that one algorithm is always better.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{xgboost_confusion_matrices.png}
+\caption{XGBoost confusion matrices for gender and age-group classification. Rows indicate actual labels and columns indicate predicted labels.}
+\label{fig:xgbcm}
+\end{figure*}
+
+\subsection{How the Five Models Differ in the Project}
+Although all five models receive the same 46 features, they learn in different ways. Logistic Regression learns feature weights and estimates class probabilities. The manual SVM learns a margin-based boundary and uses hinge loss to update its weights. A Decision Tree creates a sequence of feature questions and makes a prediction at a leaf. Random Forest combines the votes of many independently varied trees. XGBoost adds trees sequentially so that later trees can improve the current prediction. These differences are the reason for testing several algorithms instead of assuming that one model will work best.
+
+The models also differ in how much explanation they provide. A Decision Tree can be followed as a path of questions. Logistic Regression provides weights that describe how input features contribute to its score, although interpretation becomes harder when features are correlated. The manual SVM exposes its weights, margins, and loss history. Random Forest and XGBoost provide feature-importance summaries, but the full decision process is spread across many trees. No single explanation method is perfect, and feature importance should be understood as a description of the fitted model rather than proof of a biological relationship.
+
+The notebook also includes safeguards that make the comparison more meaningful. The same speaker-level split is used across the models, and predictions are compared on the same held-out test recordings. The final comparison cell reads saved predictions from each model and calculates the metrics using a fixed label order. It checks that the Logistic Regression prediction file contains exactly the same test filenames before including it. This prevents a comparison from being produced when models have been evaluated on different recordings. It also avoids silently regenerating predictions in the comparison cell.
+
+A limitation remains in the tuning process. Logistic Regression, Decision Tree, and Random Forest have documented searches over settings using group-aware validation. The manual SVM uses fixed learning settings, and XGBoost uses a fixed parameter dictionary. Therefore, the report describes these two models as trained with selected settings, not as fully tuned through a documented grid search. This is important for an honest account of what the code actually performed.
+
+\subsection{Model Training and Prediction: Overall Code Flow}
+The code for each algorithm follows a shared sequence. First, it selects the numerical feature columns and the target label for the task. Second, it uses the training partition to learn model parameters. Where a search is included, it uses only training speakers and group-aware validation to select the settings. Third, it passes the test features to the fitted model and stores the predicted labels. Fourth, it compares those predictions with the actual test labels and calculates the evaluation measures. Finally, it saves selected outputs, such as prediction arrays, model files, reports, or plots.
+
+This order matters. The model should not use the test labels while learning its weights, thresholds, or tree structures. The test set is intended to represent recordings from speakers that the model has not seen during training. If the test labels were used to choose model settings, the final test score would no longer be an independent check. The project keeps the main test set separate and uses speaker groups during the documented cross-validation searches to reduce the chance that clips from one person appear on both sides of a validation fold.
+
+The model outputs are not interpreted only through accuracy. Accuracy gives the fraction of all clips classified correctly, but it can hide poor performance on a particular class. Precision answers, among the clips predicted as a class, how many truly belong to that class. Recall answers, among the clips that truly belong to a class, how many the model found. F1-score combines precision and recall into one value. Macro averaging calculates each class's score separately and then gives each class equal weight. This is especially useful for the four-class age task because it prevents a larger class from completely dominating the summary.
+
+The confusion matrix provides another view of the output. Each row represents the actual class and each column represents the predicted class. Values on the main diagonal are correct predictions, while values away from the diagonal are mistakes. Looking at the matrix helps identify which categories are being confused. For example, the Random Forest age results show that the Young category was especially difficult, a detail that cannot be understood from the overall accuracy alone.
+
+
+\section{Understanding the Model Inputs and the Training Process}
+\subsection{Why the Models Receive Only the 46 Acoustic Features}
+The feature table also contains information such as the filename, speaker ID, age, age group, prompt ID, and the group member who collected the recording. These columns are useful for organizing and checking the dataset, but they are not suitable as model inputs. The notebook excludes them from the feature matrix. The reason is that the purpose of the project is to learn from the sound of a recording, not from a person's identity, filename, or known age. If the age column were included while predicting age group, it would directly reveal the answer. If speaker ID or filename were included, a model might learn patterns linked to particular speakers or files rather than acoustic information. This is why the notebook creates the input matrix from the 46 feature columns only.
+
+The feature matrix is commonly called $X$, while the target labels are called $y$. For gender, the target vector contains the encoded gender values. For age group, it contains the four age-group codes. The notebook creates separate target vectors because the two predictions are separate tasks. This also makes the code easier to understand: the same recording features can be passed to different classifiers, but each classifier learns to predict a different target.
+
+\subsection{Why the Speaker-Level Split Is Important}
+A voice dataset with several recordings from each speaker creates a special evaluation problem. Six recordings from one person are not six completely independent examples. They share the person's vocal characteristics, and some recordings may also share the same microphone and room. If five clips from a speaker were used for training and the sixth clip were used for testing, the model would already have encountered that person's voice. It could perform well partly because it had seen a closely related voice during training.
+
+To reduce this problem, the notebook first works with the list of unique speakers and then assigns speakers to the training or test partition. All recordings belonging to a selected test speaker are kept in the test set. The remaining speakers are used for training. The final split contains 40 training speakers with 237 clips and 11 test speakers with 62 clips. The notebook checks that the intersection between the training and test speaker IDs is empty. This check is important because it confirms that no speaker has been placed in both sets.
+
+The split is also arranged within gender and age-group combinations. This helps ensure that the test set contains examples from the different target categories instead of accidentally leaving a category out. The random state of 42 makes the split repeatable: when the code is run again with the same data and settings, it can reproduce the same assignment. Repeatability makes it easier for group members to compare results and check the project.
+
+\subsection{Feature Scaling and Why It Matters}
+Feature scaling means changing numerical columns to a comparable range. In this project, pitch is measured in hertz, duration in seconds, energy in decibels, and MFCCs have their own numerical ranges. A model that uses distances, margins, or weighted sums can be affected if one feature has much larger numerical values than another. StandardScaler calculates the mean and standard deviation of each feature from the training data. It then transforms values so that the training feature has a mean near zero and a standard deviation near one.
+
+The scaling values must be learned from the training data only. If the scaler were fitted using both training and test recordings, information about the test distribution would enter the training process. This would make the test evaluation less independent. The notebook follows the training-first approach: the scaler is fitted on the training features and then applied to the test features. The Logistic Regression workflow places scaling inside its pipeline, which also ensures that cross-validation folds learn their scaling values separately. The manually implemented SVM uses the scaled feature arrays produced in the preparation stage.
+
+Tree-based models such as Decision Tree, Random Forest, and XGBoost do not depend on feature scale in the same way as distance- or margin-based methods. A tree generally asks whether a feature is above or below a threshold, and changing its units does not normally change the ordering of observations. However, using one consistent prepared feature table makes the experimental workflow easier to manage and ensures that the models receive the same underlying features.
+
+\subsection{Training, Validation, and Testing Are Different Steps}
+Training is the stage in which a model learns from examples with known labels. Validation is used to compare model settings during development. Testing is the final check using recordings that were held aside from the training process. These steps have different purposes and should not be mixed.
+
+For example, the Random Forest search compares 36 combinations of settings. It uses five-fold speaker-grouped cross-validation on the training speakers. Each fold acts as a temporary validation set while the remaining folds are used to fit the forest. The model-selection process then chooses the settings with the best average macro F1-score. The held-out test set is not used to choose those settings. Once the best configuration is selected, the model is evaluated on the test set for the final reported result.
+
+The Logistic Regression workflow uses the same general idea but searches a smaller parameter grid with four-fold stratified group cross-validation. The Decision Tree code compares different maximum depths with five-fold group cross-validation. The manual SVM and XGBoost use fixed settings in the supplied notebook rather than a documented parameter grid. It is important to report this difference because training a model and tuning a model are not exactly the same activity. Training fits the chosen model; tuning compares different settings to select one that performs well on validation data.
+
+\section{Further Interpretation of Model Results}
+\subsection{Why Accuracy Is Not the Only Measure}
+Accuracy is calculated by dividing the number of correct predictions by the total number of predictions. It is easy to understand, but it does not show which class the model predicts well or poorly. A model can achieve a reasonable overall score while missing many examples from one category. This is particularly important for the age-group task, where there are four classes and some categories may be confused with others.
+
+Precision measures how many recordings predicted as a particular class actually belong to that class. Recall measures how many recordings that truly belong to a class were successfully found by the model. F1-score combines precision and recall. It becomes low when either precision or recall is low. The project uses macro averages in the model comparison. Macro precision, for example, is calculated by finding precision separately for each class and then averaging those values without weighting them by class size. This gives each class equal importance in the summary.
+
+The following equations show the basic calculations for a binary class. True positives (TP) are positive examples correctly predicted as positive. False positives (FP) are examples incorrectly predicted as positive. False negatives (FN) are positive examples incorrectly predicted as negative.
+\begin{equation}
+\mathrm{Precision}=\frac{TP}{TP+FP}
+\end{equation}
+\begin{equation}
+\mathrm{Recall}=\frac{TP}{TP+FN}
+\end{equation}
+\begin{equation}
+\mathrm{F1}=2\times\frac{\mathrm{Precision}\times\mathrm{Recall}}{\mathrm{Precision}+\mathrm{Recall}}
+\end{equation}
+For multiple classes, the notebook calculates these values for each class and then applies macro averaging. A zero-division setting is used in the evaluation code so that a class with no predicted examples does not stop the report from being generated.
+
+\subsection{Gender Classification Results}
+The gender task contains two labels, and the final test set includes 29 Female clips and 33 Male clips. The strongest reported accuracy is 0.710, or 70.97\%, reached by Decision Tree, Random Forest, and XGBoost. This means that these models correctly classified about seven out of every ten test clips. Logistic Regression reached 0.694, and SVM reached 0.661. The differences are small, especially when the test set contains only 62 clips. One additional correct or incorrect prediction changes the accuracy by about 1.61 percentage points.
+
+The XGBoost confusion matrix gives a useful example of how to read the results. It correctly predicts 23 of the 29 Female clips and 21 of the 33 Male clips. The remaining six Female clips and twelve Male clips are placed in the opposite category. This shows why the total accuracy should be read together with class-wise recall. The model identifies a larger share of Female clips than Male clips in this test set. The same issue can be seen in the Random Forest confusion matrix, where Male clips are more often classified as Female than the reverse.
+
+The dataset's pitch analysis helps explain some of these mistakes. The feature distributions overlap, and there are teenage male speakers with relatively high pitch as well as a female recording with a low pitch measurement. These examples show why pitch alone cannot be treated as a perfect rule. The classifiers receive all 46 features, but pitch statistics remain important in the fitted tree-based models. When a speaker's voice does not follow the broad pattern that the model has learned, a wrong prediction can occur.
+
+\subsection{Age-Group Classification Results}
+The age-group task is more difficult because it has four categories rather than two. The best accuracy is 0.323, or 32.26\%, reached by SVM and XGBoost. Random Forest reaches 30.65\%, Logistic Regression reaches 24.19\%, and Decision Tree reaches 22.58\%. The best score is above the majority-class baseline of 17.7\%, but it still means that more than half of the test clips are not classified correctly.
+
+The Random Forest class-wise report shows that Teen and Mid are identified more successfully than Young. The Young class has an F1-score of 0.07, which means that the model has considerable difficulty identifying this category correctly. It often confuses Young recordings with other age groups. This is an important finding because the overall accuracy alone would not reveal which age group causes the greatest difficulty.
+
+There are several possible reasons for the weaker age results within the limits of this dataset. The age labels are broad groups, and speakers within the same age group can have different voice characteristics. At the same time, neighbouring groups may share similar pitch, energy, and spectral patterns. The training set contains 40 speakers, which is a small number for learning a stable representation of four different age groups. The recordings also vary in content and recording conditions. The model therefore has to learn age-related patterns while dealing with natural variation that is not necessarily caused by age.
+
+\subsection{What the Comparison Tells Us}
+The comparison does not show that one model is best for every task. For gender, three models share the top accuracy. For age group, SVM and XGBoost share the top accuracy, while SVM has a slightly higher rounded macro F1-score in the comparison table. The result depends on the target being predicted. This is one reason that the project trained separate models for gender and age rather than assuming that the same algorithm would perform best for both.
+
+The comparison also needs to be interpreted carefully because the test set is small. Although it contains 62 clips, those clips come from only 11 speakers. Multiple recordings from the same test speaker are related, so the number of independent people represented in the test set is much smaller than the number of clips. A different group of test speakers could produce somewhat different scores. The reported values are therefore results for this project split, not guaranteed performance on every future speaker.
+
+\section{Using the Trained Models for a New Recording}
+The purpose of training a classifier is not limited to reporting a test score. A trained model can also be used to process a new voice recording. The new-sample prediction component in this project follows the same general sequence as the training pipeline. It accepts an audio file, prepares the recording, extracts the 46 features in the same order, applies the saved scaling transformation where required, and sends the resulting feature vector to the saved classifiers.
+
+Keeping the feature-extraction process consistent is essential. If the training data contains 46 features but a new recording is represented using a different set of features, the model cannot make a valid prediction. The feature names and their order must match the structure used during training. The same audio preparation choices must also be followed, including conversion to mono 16-kHz audio and the feature calculations used by the notebook. The saved scaler must be reused rather than fitted again on the single new recording, because a new scaler would change the numerical meaning of the features.
+
+The new-sample prediction component was implemented as part of the project work. Its role is to demonstrate how a trained model can be applied to a recording that was not part of the original feature table. This demonstration is different from a labelled test evaluation. For an individual new recording, the system can return a predicted category, but an accuracy score cannot be calculated unless the correct label is known and a suitable set of labelled recordings is evaluated. For this reason, no additional accuracy value is assigned to the new-sample component in this report.
+
+The user-facing application was implemented as a Streamlit dashboard, Voice Studio, which connects audio upload or microphone recording with the same feature-extraction and prediction steps and displays the predicted gender and age group (Section~\ref{sec:dashboard}). The report keeps this prediction workflow separate from the held-out evaluation, because neither the notebook inference nor the dashboard assigns an accuracy value to an individual recording.
+
+
+\section{Practical Role of the Code Outputs}
+The notebook does more than fit a model and print one accuracy value. It also creates outputs that help the group check, explain, and reuse the results. These outputs include prediction arrays, metric tables, classification reports, confusion matrices, feature-importance plots, and saved model files. Each output has a different purpose, and together they make the modelling work easier to review.
+
+A prediction array stores the class selected by a model for each test recording. The notebook preserves the predictions from SVM, Decision Tree, Random Forest, and XGBoost in named variables. Logistic Regression predictions are read from the saved prediction CSV generated by its workflow. The final comparison cell does not train the models again. Instead, it collects the predictions that already exist and calculates the metrics from them. This is useful because the comparison is based on the outputs of the original model runs rather than on a new set of predictions created during the comparison step.
+
+The comparison code also checks the filenames in the Logistic Regression prediction file against the filenames in the notebook's test set. It requires the two sets to match exactly. If the files do not match, the code raises an error instead of silently comparing predictions for different recordings. This check is important because a fair comparison requires every model to be evaluated on the same test examples. The code also uses a fixed label order for gender and age group. This keeps the class order consistent when calculating metrics and displaying the results.
+
+The trained models are saved so that the group does not need to repeat the complete training process whenever a prediction is required. Logistic Regression is saved as a pipeline that includes its scaler and classifier. Random Forest and XGBoost models are also stored as reusable model objects. Saving a model does not mean that it is automatically ready for every audio file: the new recording must still be converted and represented using the same feature-extraction steps and feature order that were used during training.
+
+\subsection{Why the Confusion Matrices Are Included}
+A confusion matrix gives a direct view of correct and incorrect predictions. In the gender matrix, the two rows represent the actual Female and Male clips, and the two columns represent the predicted labels. The diagonal cells show the number of correct predictions. The off-diagonal cells show where the model made a mistake. The age-group matrix follows the same idea but has four rows and four columns.
+
+These figures are included beside the relevant model discussions so that the reader can connect the written interpretation with the actual results. The Decision Tree figure shows its test-set errors for both tasks. The Random Forest figures make it possible to inspect its gender and age predictions separately. The XGBoost figure shows both tasks together. The figures are not decorative: they provide evidence about which categories the models confuse and support the discussion of class-wise performance.
+
+\subsection{Why Feature Importance Is Useful but Limited}
+The Random Forest feature-importance plot is used to inspect which of the 46 input measurements contributed most to the model's tree splits. The notebook sorts the importance values and displays the ten highest features for gender and age group. Pitch-related values appear near the top for both tasks, while MFCC and other acoustic measurements also contribute. This provides a useful link between the extracted audio features and the model's decisions.
+
+However, feature importance should not be interpreted as proof that a feature causes a speaker to belong to a particular gender or age group. It only describes how the fitted model used the feature while building its trees. Some features are strongly correlated, meaning that they contain similar information. When two features provide related information, the model may divide importance between them or prefer one of them in its splits. The feature-importance plot is therefore an explanation of model behaviour, not a scientific claim about the cause of vocal differences.
+
+\section{Additional Limitations and Recommendations}
+The first limitation is the number of speakers. The final dataset contains 51 speakers, and the test set contains only 11. A speaker-level split is the correct choice for checking performance on unseen people, but it also means that the final test estimate is based on a small number of independent speakers. Collecting more speakers would make the evaluation more reliable and would expose the models to a wider range of natural voice variation.
+
+The second limitation is that the recordings were collected using different devices and in different environments. Converting every clip to mono 16-kHz audio provides a common technical format, but it does not remove every difference caused by microphones, rooms, distance, and background noise. Future data collection could use a more consistent recording procedure and could record the device and environment carefully for later analysis.
+
+The third limitation is the mixture of speaking prompts. The dataset includes sustained vowel sounds, counting, weekdays, a fixed sentence, and two spontaneous descriptions. This variety makes the recordings more natural, but it also means that the feature values can change because of the prompt and speaking style. A future experiment could compare performance separately for read speech and spontaneous speech to see whether the type of prompt affects prediction quality.
+
+The fourth limitation is the overlap between acoustic characteristics. The EDA stage found strong correlations between some features, and the pitch distributions showed examples that did not follow the broad gender pattern. The models are not given a perfect signal that directly identifies the target. Instead, they learn statistical patterns from the available examples. Adding more speakers and examining additional voice-quality or prosodic measurements may help, but any new features should be tested on speakers that are separate from the training data.
+
+The fifth limitation concerns model tuning. The notebook documents parameter searches for Logistic Regression, Decision Tree, and Random Forest. The manual SVM uses fixed values for its learning rate, regularization, and number of epochs, while XGBoost uses a fixed parameter configuration. Future work should apply a consistent group-aware tuning process to all five models. This would make the comparison stronger, provided that all parameter selection remains within the training speakers and the test set is used only once for final evaluation.
+
+Finally, the dashboard should be treated as a demonstration interface. It reports an error message when a file cannot be processed and labels its outputs as predicted values. The next development steps are to state explicitly on the interface that the outputs are model estimates rather than confirmed personal facts, to explain the limits of the model (especially the weaker age-group performance), to show class probabilities as the notebook does, and to align the quality checks of the two prediction paths. Further development should not involve changing the test results or presenting the system as more accurate than the experiments support.
+
+
+\section{Overall Learning from the Model Experiments}
+One important lesson from the experiments is that a model should be selected according to the task and the evidence, not simply because it is more advanced. XGBoost is a powerful boosting method, but it did not produce a large improvement over the other methods in every task. The simpler Decision Tree reached the same gender accuracy, while SVM shared the best age-group accuracy. Random Forest also performed competitively. This shows that the complexity of an algorithm alone does not guarantee a better result, especially when the available dataset is small.
+
+Another lesson is that the quality and variety of the dataset are as important as the choice of algorithm. All five models used the same 46 features, yet their age-group results remained low. This suggests that changing the classifier may not be enough to solve the age task. More speakers, better-controlled recordings, and a wider range of useful voice information may be needed. The results also show why the group examined confusion matrices, class-wise reports, PCA, and clustering in addition to accuracy. Each analysis provides a different view of the same data and helps explain what the models are learning and where they are struggling.
+
+The project also demonstrates the importance of a repeatable workflow. The audio is prepared in a consistent format, features are extracted in a fixed order, labels are encoded, speakers are separated between training and testing, and model outputs are evaluated on the same held-out recordings. Keeping these steps consistent makes the experiment easier to reproduce and makes the comparison between algorithms more meaningful. The group can now use the saved models, the implemented new-sample prediction process, and the Voice Studio dashboard as the basis for further development, while treating additional validation on unseen speakers and external recordings as future work.
+
+
+\section{How to Read a Single Model Prediction}
+A prediction made by one of the trained classifiers begins with a row of 46 numerical values. These values describe one voice recording and must be arranged in the same feature order used during training. The model processes this row according to the rules it learned from the training speakers. Logistic Regression calculates class scores and probabilities from its learned weights. The SVM calculates one or more decision scores and chooses the class based on the sign or the highest one-versus-rest score. A Decision Tree follows its learned feature thresholds until it reaches a leaf. Random Forest asks its collection of trees for their class decisions and combines their votes. XGBoost combines the contributions of its sequentially trained trees to produce the final class output.
+
+Although the internal calculations are different, the user-facing result is similar: the system returns one gender category and one age-group category. These outputs are estimates based on the patterns in the training dataset. They are not a measurement of a person's identity or exact age. The prediction should be interpreted with extra care for age group because the test results show that the four categories are difficult to separate using the current dataset.
+
+The model comparison is based on the held-out test data, where the true labels are known and can be compared with the predictions. A new recording may not have a known label. In that situation, the system can still return a prediction, but it cannot calculate whether that individual prediction is correct. This is why the report keeps the test-set evaluation separate from the new-sample demonstration. It avoids presenting a single output as if it were another measured accuracy result.
+
+
+\section{Short Guide to Important Model Settings}
+The notebook contains several settings that control how a model learns. Understanding their purpose makes the code easier to explain and helps distinguish a model's algorithm from the values selected for one experiment.
+
+For Logistic Regression, the parameter $C$ controls the strength of regularization. Regularization discourages very large model weights, which can reduce the risk of fitting small details in the training data. The notebook tests five values of $C$ and also checks whether class weights should be balanced. The solver is set to \texttt{lbfgs}, which is the numerical method used by the library to find the model parameters. The maximum iteration limit is set to 5000 so that the optimizer has enough steps to reach a solution.
+
+For the manual SVM, the learning rate controls the size of each update to the weight vector and bias. If updates are too large, training can move past a useful solution; if they are too small, learning can be slow. The regularization value controls the penalty on large weights, while the number of epochs controls how many times the code passes through the training clips. The project uses a learning rate of 0.001, regularization of 0.01, and 3000 epochs. These are the fixed values used in the notebook, rather than values selected through a grid search.
+
+For the Decision Tree, maximum depth controls how many levels of questions the tree can ask. The notebook compares several depths, including no limit. The Gini criterion is used to select splits. The selected depth differs between the two tasks, which is reasonable because gender and age group do not necessarily have the same feature patterns. A shallow tree may be easier to explain, while a deeper tree can represent more detailed combinations but may also fit noise in a small dataset.
+
+For Random Forest, \texttt{n\_estimators} is the number of trees. \texttt{max\_depth} limits the depth of each tree. \texttt{min\_samples\_leaf} sets the minimum number of training examples in a leaf. \texttt{max\_features} controls the number of candidate features considered at each split. The notebook compares combinations of these settings and selects the model with the best group-cross-validation macro F1-score. It also checks different forest sizes separately to see whether adding more trees improves the validation score.
+
+For XGBoost, the number of estimators controls how many boosting trees are added. Maximum depth limits the complexity of each tree, and learning rate controls how much each new tree changes the current prediction. Subsampling selects a portion of training rows and features for each tree, while L2 regularization discourages overly complex model weights. The notebook uses 250 trees, depth 3, learning rate 0.03, row and feature subsampling of 0.8, and L2 regularization of 2. These values describe the actual experiment and should not be described as the result of an automated parameter search.
+
+These settings do not guarantee a good result on their own. Their effect depends on the size and quality of the dataset, the feature representation, and the way the model is evaluated. In this project, the held-out speaker test results remain the final basis for comparing the five algorithms.
+
+
+\section{Experimental Setup}
+The experiments were conducted in a Python notebook using NumPy~\cite{harris2020numpy}, pandas~\cite{mckinney2010pandas}, SciPy~\cite{virtanen2020scipy}, Matplotlib~\cite{hunter2007matplotlib}, Seaborn~\cite{waskom2021seaborn}, scikit-learn~\cite{pedregosa2011sklearn}, joblib, and XGBoost~\cite{chen2016xgboost}. The random state was set to 42 for the speaker split and for model components where applicable. The final held-out evaluation used 62 clips from 11 speakers. The notebook does not record a reproducible hardware specification or a complete package-version snapshot, so neither is asserted here. The new-recording inference stage and the dashboard additionally use librosa~\cite{mcfee2015librosa} for audio analysis, FFmpeg~\cite{ffmpeg} (through the imageio-ffmpeg package) for audio conversion, and Streamlit~\cite{streamlit} for the web interface.
+
+\subsection{Consolidated Configuration of the Five Models}
+Table~\ref{tab:config} collects, in one place, the settings that are described separately in the preceding sections. It also records how each setting was chosen, so that models with a documented search can be distinguished from those with fixed values. All entries repeat information stated earlier in this report; none of them is new.
+
+\begin{table*}[!t]
+\caption{Consolidated Model Configuration and Selection Procedure}
+\label{tab:config}
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X X X}
+\toprule
+\textbf{Model} & \textbf{Settings} & \textbf{Selection procedure} & \textbf{Selected values}\\
+\midrule
+Logistic Regression & Pipeline of StandardScaler and LogisticRegression; $C\in\{0.01,0.1,1,10,100\}$; class weight None or balanced; solver lbfgs; maximum 5000 iterations & GridSearchCV; four-fold StratifiedGroupKFold with speaker IDs as groups; macro F1 & Chosen separately for each target by the search\\
+SVM (manual) & Linear hinge-loss model with 46 weights and a bias; learning rate 0.001; regularization 0.01; 3000 epochs; one-versus-rest for the four age classes & None recorded (fixed values) & Not applicable\\
+Decision Tree & Gini criterion; maximum depth in $\{1,2,3,4,5,6,8,\text{None}\}$ & Five-fold GroupKFold on training speakers & Depth 1 (gender); unlimited (age)\\
+Random Forest & 36 combinations: trees $\in\{100,300\}$; depth $\in\{\text{None},5,10\}$; leaf size $\in\{1,3,5\}$; features $\in\{\text{sqrt},\text{log2}\}$ & GridSearchCV; five-fold StratifiedGroupKFold; macro F1 & Gender: 100 trees, no depth limit, log2, leaf 3. Age: 100 trees, no depth limit, sqrt, leaf 1\\
+XGBoost & 250 estimators; depth 3; learning rate 0.03; subsample 0.8; column subsample 0.8; L2 regularization 2; random state 42; histogram method; \texttt{binary:logistic} (gender) and \texttt{multi:softprob} with four classes (age) & None recorded (fixed values) & Not applicable\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Reproducibility Statement}
+The following items are fixed or recorded in the project and make the reported experiment repeatable in principle. Audio was converted to mono, 16-kHz, 16-bit WAV before feature extraction; the 46 features were extracted in a fixed order; labels were encoded with the fixed mappings given earlier; the speaker split used random state 42 and was checked for zero speaker overlap; and the comparison cell evaluated all five models on the same 62 test clips using a fixed label order. Three items are not recorded and are therefore not claimed: a hardware specification, a complete package-version snapshot, and a public release of the dataset or code. The recordings were collected under the group's consent procedure (see the Ethical Considerations section), and the report does not state that they may be redistributed.
+
+\section{Results and Evaluation}
+\subsection{Quantitative Model Results}
+Table~\ref{tab:genderresults} and Table~\ref{tab:ageresults} report the test-set results recorded in the notebook. Values are rounded to three decimal places.
+
+\begin{table}[!t]
+\caption{Gender Classification Results on the 62 Test Clips}
+\label{tab:genderresults}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Model} & \textbf{Acc.} & \textbf{Macro P} & \textbf{Macro R} & \textbf{Macro F1}\\
+\midrule
+Logistic Regression & 0.694 & 0.710 & 0.700 & 0.690\\
+SVM & 0.661 & 0.690 & 0.670 & 0.660\\
+Decision Tree & 0.710 & 0.720 & 0.720 & 0.710\\
+Random Forest & 0.710 & 0.720 & 0.720 & 0.710\\
+XGBoost & 0.710 & 0.720 & 0.710 & 0.710\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Age-Group Classification Results on the 62 Test Clips}
+\label{tab:ageresults}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Model} & \textbf{Acc.} & \textbf{Macro P} & \textbf{Macro R} & \textbf{Macro F1}\\
+\midrule
+Logistic Regression & 0.242 & 0.250 & 0.250 & 0.250\\
+SVM & 0.323 & 0.320 & 0.320 & 0.320\\
+Decision Tree & 0.226 & 0.210 & 0.210 & 0.200\\
+Random Forest & 0.306 & 0.270 & 0.300 & 0.280\\
+XGBoost & 0.323 & 0.320 & 0.320 & 0.310\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For gender classification, Decision Tree, Random Forest, and XGBoost tied for the highest accuracy at 70.97\%. Their macro F1-scores were approximately 0.71. Logistic Regression reached 69.35\%, while the manually implemented SVM reached 66.13\%. The notebook's majority-class baseline for gender was 53.2\%, so all five models exceeded that simple baseline. The baseline represents a simple strategy that always predicts the most common gender label. It does not learn from the audio features. Beating this baseline suggests that the models found some useful patterns in the recordings. However, the best result is still around seven correct predictions out of every ten test clips, so the system makes mistakes and should not be described as fully reliable.
+
+Age-group classification was considerably more difficult. SVM and XGBoost tied for the highest accuracy at 32.26\%. SVM had a rounded macro F1-score of 0.32, compared with 0.31 for XGBoost. Random Forest reached 30.65\%, Logistic Regression 24.19\%, and Decision Tree 22.58\%. The majority-class baseline was 17.7\%. Although the best models exceeded this baseline, their absolute performance remained limited. The four-class task is harder because the model must distinguish between more categories, and the voice characteristics of neighbouring age groups can be similar. The result also depends on the small number of test speakers. Therefore, the age-group scores should be read as an initial result on this dataset rather than as a general measure of age prediction from speech.
+
+\subsection{Statistical Uncertainty of the Reported Accuracies}
+Because the test set is small, each accuracy in Tables~\ref{tab:genderresults} and~\ref{tab:ageresults} is an uncertain estimate. To make this concrete, Table~\ref{tab:ci} converts each accuracy back to a count of correct clips out of 62 and attaches a 95\% Wilson score interval \cite{wilson1927}. For $k$ correct predictions out of $n$ clips, with $\hat p=k/n$ and $z=1.96$, the interval is
+\begin{equation}
+\frac{\hat p+\dfrac{z^{2}}{2n}\pm z\sqrt{\dfrac{\hat p(1-\hat p)}{n}+\dfrac{z^{2}}{4n^{2}}}}{1+\dfrac{z^{2}}{n}}.
+\end{equation}
+The counts follow directly from the reported accuracies (for example, $0.710\times 62=44$). The majority-class baselines correspond to 33 of 62 clips for gender (53.2\%) and 11 of 62 for age group (17.7\%).
+
+\begin{table}[!t]
+\caption{Clip-Level 95\% Wilson Intervals for the Test Accuracies ($n=62$)}
+\label{tab:ci}
+\centering
+\small
+\begin{tabular}{llrcc}
+\toprule
+\textbf{Task} & \textbf{Model(s)} & \textbf{Correct} & \textbf{Acc.} & \textbf{95\% interval}\\
+\midrule
+Gender & Logistic Regression & 43 & 0.694 & 0.570--0.794\\
+Gender & SVM & 41 & 0.661 & 0.537--0.767\\
+Gender & DT, RF, XGBoost & 44 & 0.710 & 0.587--0.808\\
+Age & Logistic Regression & 15 & 0.242 & 0.152--0.362\\
+Age & SVM, XGBoost & 20 & 0.323 & 0.220--0.446\\
+Age & Random Forest & 19 & 0.306 & 0.206--0.430\\
+Age & Decision Tree & 14 & 0.226 & 0.140--0.344\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two observations follow. First, the intervals of all five models overlap heavily for both tasks, which confirms that the small differences between algorithms are not statistically meaningful on this test set. Second, the interval for the best age-group accuracy (0.220--0.446) contains 0.25, the chance level for four balanced classes, so the age-group results cannot be distinguished from guessing with confidence on this test set. These intervals treat the 62 clips as independent. Since the clips come from only 11 speakers and clips from one speaker are related, the true uncertainty is larger than shown, and the intervals should be regarded as optimistic.
+
+\section{Model Comparison}
+For gender, three models reached the same top accuracy, so the results do not establish a unique winner. Random Forest and Decision Tree had rounded macro precision, recall, and F1 values of approximately 0.72, 0.72, and 0.71; XGBoost had approximately 0.72, 0.71, and 0.71. For age-group classification, SVM and XGBoost tied on accuracy at 0.323, while SVM had a slightly higher rounded macro F1-score (0.32 versus 0.31). These small differences should not be treated as statistically significant because the test set contains only 11 independent speakers.
+
+\subsection{Confusion Matrix Analysis}
+The XGBoost confusion matrices are shown in Fig.~\ref{fig:xgbcm}. For gender, 23 of 29 Female clips and 21 of 33 Male clips were correctly classified. The model therefore showed stronger recall for Female clips (0.79) than Male clips (0.64). For age group, the diagonal contained 20 correct predictions out of 62 clips. Errors were distributed across the four classes, illustrating the overlap between age-group acoustic patterns.
+
+The per-class precision of the XGBoost gender model can be derived from the same matrix. Twelve Male clips were predicted as Female, so 35 clips were predicted Female, of which 23 were correct; and six Female clips were predicted as Male, so 27 clips were predicted Male, of which 21 were correct. Table~\ref{tab:xgbclass} lists the resulting values. Their macro averages (precision 0.72, recall 0.71, F1 0.71) agree with the XGBoost row of Table~\ref{tab:genderresults}. The table shows that the model over-predicts the Female label: it rarely misses a Female clip, but a Female prediction is correct only about two times out of three, whereas a Male prediction is correct more often (0.78) at the cost of missing more Male clips.
+
+\begin{table}[!t]
+\caption{XGBoost Gender Metrics Derived from the Confusion Matrix}
+\label{tab:xgbclass}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Class} & \textbf{Support} & \textbf{Precision} & \textbf{Recall} & \textbf{F1}\\
+\midrule
+Female & 29 & 0.657 & 0.793 & 0.719\\
+Male & 33 & 0.778 & 0.636 & 0.700\\
+\midrule
+Macro average & 62 & 0.717 & 0.714 & 0.710\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For comparison with XGBoost, the confusion matrices for Decision Tree and Random Forest are also included in Figs.~\ref{fig:dtcm}--\ref{fig:rfcm}. They show the correct and incorrect class predictions made by these models on the same held-out test data. Looking at these matrices is useful because two models can have similar accuracy while making different types of errors.
+
+The Random Forest classification report also showed that Young was its most difficult age class, with an F1-score of 0.07. Its strongest age-group F1-scores were for Mid (0.45) and Teen (0.41). These class-level results indicate that overall accuracy alone does not fully describe the uneven performance across age groups. The team also examined class-wise classification reports and confusion matrices rather than relying only on a single accuracy value. This was useful because an overall score can hide differences in recall between classes, particularly in the four-class age task.
+
+\subsection{Feature Importance}
+The Random Forest feature-importance plots ranked pitch-related features highly for both tasks. For gender, the leading features were $f_0$ mean, median, 5th percentile, and 95th percentile, followed by an MFCC feature. For age group, $f_0$ median and other pitch statistics appeared among the leading features, together with MFCC and zero-crossing/spectral features. These importance values describe how the fitted forest used the available features; they do not establish that any single feature causes a gender or age distinction.
+
+
+
+Feature importance is a way to estimate which input measurements the fitted Random Forest relied on most when making decisions. The results suggest that pitch statistics were useful in this dataset, especially for the gender task. However, importance is not the same as proof that a feature is always useful for every speaker. The ranking can change if the dataset, recording conditions, or training samples change. It is also possible for related features to share importance because they contain overlapping information.
+
+\section{PCA Analysis}
+PCA (Principal Component Analysis, a method that combines related features into a smaller set of new measurements) was fitted on the scaled training data and then applied to the test data. The first principal component explained 32.9\% of the variance, and the second explained 12.1\%, for a combined 45.0\%. Seventeen components were required to retain 90\% of the variance, while 23 components retained 95.2\%. This analysis examined whether the original 46-feature representation could be summarized with fewer dimensions while retaining most of its variation. The explained-variance curve describes information retained by the components; it does not directly measure classification accuracy. A principal component is a new direction formed from a weighted combination of the original features. The first component captures the largest amount of variation in the data, the second captures the largest remaining amount, and the process continues in the same way. PCA can make a large feature set easier to inspect, but it does not guarantee that the new features will separate the target classes better.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{pca_explained_variance.png}
+\caption{PCA scree plot and cumulative explained variance.}
+\label{fig:pca}
+\end{figure}
+
+The two-dimensional PCA scatter plot showed overlap between gender and age-group labels rather than clear, separate regions. In a separate Logistic Regression dimensionality-reduction check recorded in the notebook, reducing the input from 46 features to 23 PCA components left gender accuracy unchanged at 0.710 and changed age-group accuracy from 0.258 to 0.323. This PCA-specific check is reported separately from the five-model results in Tables~\ref{tab:genderresults} and \ref{tab:ageresults}; it should not be interpreted as a replacement for the main Logistic Regression evaluation.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{pca_scatter.png}
+\caption{Training clips projected onto the first two principal components, coloured by gender and age group.}
+\label{fig:pcascatter}
+\end{figure}
+
+\section{K-Means Clustering}
+K-Means (an unsupervised method that groups data points based on similarity without being given the correct labels) was applied to the scaled 46-dimensional training feature vectors without using gender or age labels during fitting. Values of $K$ from 2 to 10 were examined using inertia and silhouette score. The highest silhouette score was 0.322 at $K=2$; the next highest values were substantially lower (approximately 0.13). The selected training clusters contained 199 and 38 clips. Inertia was examined to observe within-cluster distances as the number of clusters increased, while silhouette score assessed cluster cohesion and separation. Known labels were used only for post-hoc comparison through Adjusted Rand Index; they were not supplied to K-Means during fitting.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{kmeans_selection.png}
+\caption{Inertia and silhouette scores for K-Means values from 2 to 10.}
+\label{fig:kselect}
+\end{figure}
+
+When the two training clusters were compared with the known labels after clustering, the Adjusted Rand Index (ARI) was $-0.002$ for gender and $-0.003$ for age group. On the test set, the silhouette score was 0.338, while ARI was $-0.006$ for gender and $-0.003$ for age group. A separate $K=4$ comparison recorded a silhouette score of 0.130 and ARI of 0.036 against age group. ARI (Adjusted Rand Index, a score that compares two ways of grouping the same data) \cite{hubert1985ari} was used to compare the clusters with the known labels after clustering. A value near zero indicates little agreement beyond what may occur by chance, while a negative value indicates agreement below that reference level. These low ARI values indicate that the clusters did not align meaningfully with the supervised labels. This is an important unsupervised-analysis result; K-Means is not a substitute for the supervised classifiers.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{kmeans_clusters.png}
+\caption{K-Means clusters with $K=2$ visualized on the first two PCA components. Clustering itself used all 46 scaled features.}
+\label{fig:kclusters}
+\end{figure}
+
+\section{New-Sample Prediction}
+\label{sec:newsample}
+The new-sample prediction component was implemented after model training. This stage is often called inference (using a trained model to make a prediction on new input data). It accepts a voice recording that was not part of the feature table, prepares it using the same audio-processing procedure, extracts the same 46 acoustic features, and passes the resulting feature vector to the trained gender and age-group classifiers. The feature columns must remain in the same order as during training, and the saved training scaler must be reused rather than fitted again on the new recording. A scaler adjusts numerical features to a comparable scale. Reusing the saved scaler is important because the model expects new recordings to be prepared in the same way as the training recordings. If the feature order or scaling method changes, the input may no longer represent what the model learned. This keeps inference consistent with the representation learned by the models.
+
+The group completed the new-sample prediction work as part of the project pipeline. This report describes the implemented workflow but does not assign a new accuracy score to this component: prediction on an individual external recording is an inference demonstration, not an additional labelled test-set evaluation. The quantitative model comparison therefore remains based on the 62 held-out clips described earlier.
+
+The notebook inference pipeline is described in the following subsections, and the Streamlit dashboard built on top of it is described separately in Section~\ref{sec:dashboard}. As for the dashboard, no new accuracy score is assigned to this pipeline: its predictions on individual recordings are demonstrations, and the quantitative evaluation remains the held-out test described earlier.
+
+\subsection{Pipeline Overview}
+The inference stage was added to the project notebook as a final section, ``Prediction on a New Voice Recording''. A settings cell lists one or more recording paths and the name of the model to use: XGBoost, Random Forest, or Decision Tree, the three saved models that provide class probabilities. The cell loads the saved training scaler, the ordered list of 46 feature names, and the saved gender and age-group classifiers. The training feature table is read only to obtain the training median of each feature and to check that a recording's file name is not already in the table. Fig.~\ref{fig:inference} and Table~\ref{tab:inference} summarize the pipeline.
+
+\newcommand{\imgplaceholder}[2]{\fbox{\parbox[c][#1][c]{0.92\columnwidth}{\centering\small\textit{#2}}}}
+
+\begin{figure}[!htb]
+\centering
+\small
+\fbox{\parbox{0.88\columnwidth}{\centering New voice recording\\(WAV, MP3, or FLAC; 2--20 s)}}\\[1pt]
+$\downarrow$\\[1pt]
+\fbox{\parbox{0.88\columnwidth}{\centering Conversion to mono 16-kHz WAV\\and quality check}}\\[1pt]
+$\downarrow$\\[1pt]
+\fbox{\parbox{0.88\columnwidth}{\centering Trimming, peak normalization,\\46-feature extraction}}\\[1pt]
+$\downarrow$\\[1pt]
+\fbox{\parbox{0.88\columnwidth}{\centering Preprocessing: feature order,\\training-median fill, saved scaler}}\\[1pt]
+$\downarrow$\\[1pt]
+\fbox{\parbox{0.88\columnwidth}{\centering Saved gender and age-group models}}\\[1pt]
+$\downarrow$\\[1pt]
+\fbox{\parbox{0.88\columnwidth}{\centering Predicted labels and class probabilities}}
+\caption{New-recording inference pipeline used in the notebook.}
+\label{fig:inference}
+\end{figure}
+
+\begin{table}[!htb]
+\caption{Steps of the Notebook Inference Pipeline}
+\label{tab:inference}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{l X}
+\toprule
+\textbf{Step} & \textbf{Operation}\\
+\midrule
+Conversion & FFmpeg converts the file to mono, 16-kHz, 16-bit WAV; if FFmpeg is unavailable, librosa resamples directly\\
+Quality check & Warnings for clipping, very low level, duration under 1 s, or mostly silent audio\\
+Features & Same 46 features and order as the training table\\
+Preprocessing & Infinite or missing values replaced by training medians; saved scaler applied with \texttt{transform} only\\
+Range check & Warning if any scaled feature is more than five standard deviations from the training mean\\
+Prediction & Class probabilities from both models; the highest-probability class is the label\\
+Output & Printed features, probability plots, and a CSV of predictions\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Inputs, Settings, and Saved Artefacts}
+The pipeline depends on a small set of inputs and saved files, collected in Table~\ref{tab:artefacts}. Everything in the table is read, not recomputed: the scaler, the feature list, and the classifiers were produced during training, and the pipeline only loads them. This is what allows a single new recording to be represented in exactly the same numerical space as the training clips. The pipeline figure lists WAV, MP3, and FLAC files of 2--20 seconds as the intended input; the automatic quality check itself only warns for recordings shorter than one second, so the 2--20 second range should be read as the intended recording length rather than as a rule enforced by the code.
+
+\begin{table}[!htb]
+\caption{Inputs and Saved Artefacts Used by the Notebook Inference Pipeline}
+\label{tab:artefacts}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{l X}
+\toprule
+\textbf{Item} & \textbf{Role in inference}\\
+\midrule
+Recording path(s) & One or more audio files listed in the settings cell\\
+Model name & XGBoost, Random Forest, or Decision Tree (the three saved models that give class probabilities)\\
+Saved scaler & Training \texttt{StandardScaler}; applied with \texttt{transform} only\\
+Feature list & Ordered names of the 46 features, defining the column order\\
+Gender classifier & Saved binary model for Female/Male\\
+Age-group classifier & Saved four-class model for Teen/Young/Mid/Senior\\
+Training feature table & Read only for the training median of each feature and for the file-name check\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Conversion and Quality Check}
+Recordings are converted to the same mono, 16-kHz, 16-bit WAV format used during data preparation, because phones record in different formats and sample rates. The quality check mirrors the preparation stage: a recording is flagged for clipping when more than 0.2\% of its samples are at or above 0.98 in absolute amplitude, for being too quiet when its RMS value is below 0.005, for being too short when it is under one second, and for being mostly silent when more than 60\% of its frames lie more than 35~dB below the loudest frame. A flagged problem produces a warning rather than a rejection, because a single new recording can still be predicted, but the warning indicates reduced reliability.
+
+Table~\ref{tab:qc} restates these thresholds. Because sample values are scaled so that full scale is 1.0, the clipping threshold of 0.98 marks samples that are within 2\% of the maximum possible amplitude, and a long run of such samples indicates that the waveform was cut off by the recording device.
+
+\begin{table}[!htb]
+\caption{Quality-Check Thresholds in the Inference Pipeline}
+\label{tab:qc}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{l X}
+\toprule
+\textbf{Warning} & \textbf{Condition}\\
+\midrule
+Clipping & More than 0.2\% of samples with absolute amplitude $\ge 0.98$\\
+Too quiet & RMS value below 0.005\\
+Too short & Duration under 1 s\\
+Mostly silent & More than 60\% of frames more than 35 dB below the loudest frame\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Feature Extraction}
+The feature function is the same as the one used to build the training table. Duration is measured before trimming; leading and trailing silence is then removed with a 30-dB threshold and the waveform is peak-normalized. Pitch is estimated with the pYIN algorithm~\cite{mauch2014pyin} through librosa using a 60--600 Hz range, a 1024-sample frame, and a 256-sample hop. The remaining energy, zero-crossing, spectral, and MFCC statistics follow Table~\ref{tab:features}. If fewer than five voiced pitch values are found, the six pitch statistics are undefined; the pipeline then prints a warning and replaces them with training medians during preprocessing. The function returns one row whose columns follow the training feature order stored with the saved models.
+
+At the 16-kHz sampling rate, a 1024-sample frame spans 64~ms of audio and a 256-sample hop advances the analysis by 16~ms, so consecutive pitch frames overlap by 75\%. The 60--600 Hz search range covers the pitch values reported in the dataset (sample averages from 122~Hz to 231~Hz for the age-by-gender groups) with room for the high-pitch teenage voices noted during exploratory analysis. Table~\ref{tab:extractparams} lists the parameters that must be identical between training and inference.
+
+\begin{table}[!htb]
+\caption{Extraction Parameters Shared by Training and Inference}
+\label{tab:extractparams}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{l X}
+\toprule
+\textbf{Parameter} & \textbf{Value}\\
+\midrule
+Audio format & Mono, 16 kHz, 16-bit WAV\\
+Silence trimming & 30-dB threshold, leading and trailing\\
+Normalization & Peak normalization after trimming\\
+Duration & Measured before trimming\\
+Pitch estimator & pYIN, 60--600 Hz search range\\
+Frame / hop length & 1024 samples (64 ms) / 256 samples (16 ms)\\
+Minimum voiced values & Five; otherwise the six pitch statistics are undefined\\
+Output & 46 features in the stored training order\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Preprocessing and Range Check}
+Preprocessing reproduces the training-time transformation. The 46 columns are selected in the saved order, infinite or missing values are replaced by the training median of the corresponding feature, and the saved \texttt{StandardScaler} is applied with \texttt{transform} only, so the mean and spread come from the training set and not from the new clip. The scaled row is then compared with the training distribution: if any feature lies more than five standard deviations from the training mean, the pipeline lists the feature and warns that the extraction settings may differ from those used for the feature table or that the recording is unusual. This check is a diagnostic, not a guarantee of correct prediction.
+
+Writing $x_j$ for the $j$-th extracted feature of the new recording, $\tilde{x}_j$ for its value after median replacement, and $\mu_j$ and $\sigma_j$ for the mean and standard deviation of that feature learned from the training speakers, the scaled feature and the range-check rule are
+\begin{equation}
+z_j=\frac{\tilde{x}_j-\mu_j}{\sigma_j},\qquad \text{warn if } \max_{j}\,|z_j|>5 .
+\end{equation}
+Because $\mu_j$ and $\sigma_j$ come from the saved scaler, a single recording cannot change them, which is the reason the scaler is applied with \texttt{transform} and not fitted again.
+
+\subsection{Prediction and Output}
+Each saved classifier returns a probability for every class, and the class with the highest probability is reported: Female or Male for gender, and Teen, Young, Mid, or Senior for age group. For each recording the notebook prints seven of the extracted features next to their training averages, reports the predicted labels with their probabilities, and plots the probabilities as bar charts. A summary table of all processed recordings is saved as a CSV file. A recording whose file name already appears in the training feature table is skipped; this is a file-name check only, so the user must still ensure that the speaker is not one of the training speakers for the prediction to be a true test on unseen data.
+
+Fig.~\ref{fig:newvoiceplot} shows the probability plots produced for one recording: the left panel gives the probability of each gender label and the right panel gives the probability of each of the four age groups, with the predicted label in each panel title.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{new_voice_probabilities.png}
+\caption{Class-probability plots generated by the notebook for a new voice recording (gender and age group).}
+\label{fig:newvoiceplot}
+\end{figure}
+
+The probabilities should be read as the model's class scores, not as calibrated confidence. Given the held-out results (about 71\% gender accuracy and about 32\% age-group accuracy for the best models, compared with 25\% for random guessing among four age groups), the predicted age group of a single recording is a weak estimate.
+
+\subsection{How the Class Probabilities Are Produced}
+The three models available to the notebook pipeline produce their probabilities in different ways, so a probability of, say, 0.66 does not mean the same thing for each of them.
+\begin{itemize}
+\item \textbf{Random Forest.} The probability reflects how the trees vote. In the example recorded in the notebook, 66 of 100 trees voted Female and 34 voted Male, which corresponds to a Female probability of 0.66. The value therefore measures agreement among trees, not a calibrated likelihood.
+\item \textbf{XGBoost.} The gender model uses the \texttt{binary:logistic} objective and the age model uses \texttt{multi:softprob} with four classes. In the first case the sum of the boosted tree outputs, $s$, is mapped to a probability with the logistic function; in the second, the four class scores $s_1,\dots,s_4$ are mapped with the softmax function:
+\begin{equation}
+p=\frac{1}{1+e^{-s}},\qquad p_k=\frac{e^{s_k}}{\sum_{m=1}^{4}e^{s_m}} .
+\end{equation}
+\item \textbf{Decision Tree.} A tree predicts from the training examples that reached the same leaf, and the scikit-learn implementation reports the class fractions in that leaf as probabilities \cite{pedregosa2011sklearn}. The tuned gender tree had a selected maximum depth of 1 (see the Methodology section); a tree of depth 1 has only two leaves, so if that tuned tree is the saved model, its gender probability can take at most two distinct values, whichever recording is supplied.
+\end{itemize}
+In every case the reported label is the class with the highest probability, as stated in Table~\ref{tab:inference}.
+
+\subsection{Handled Conditions and Failure Behaviour}
+The pipeline distinguishes between conditions that only reduce reliability, which produce a warning, and conditions that change the input, which are repaired using training statistics. Table~\ref{tab:failure} lists the conditions described in this section and what the notebook does in each case. In none of the cases does the notebook assign an accuracy to the recording.
+
+\begin{table}[!htb]
+\caption{Conditions Handled by the Notebook Inference Pipeline}
+\label{tab:failure}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{0.42\columnwidth} X}
+\toprule
+\textbf{Condition} & \textbf{Behaviour}\\
+\midrule
+FFmpeg unavailable & librosa resamples the file directly\\
+Clipping, low level, short, or mostly silent & Warning; prediction still produced\\
+Fewer than five voiced pitch values & Warning; six pitch statistics replaced by training medians\\
+Infinite or missing feature value & Replaced by the training median of that feature\\
+Scaled feature beyond five standard deviations & Warning listing the feature\\
+File name already in the training table & Recording skipped\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Reading a Single Prediction Against the Held-Out Results}
+A single prediction should be read together with the evidence in the Results section. The best gender models classified 44 of 62 test clips correctly, and the 95\% interval for that score was 0.587--0.808 (Table~\ref{tab:ci}); on the test set, one clip changes the accuracy by about 1.61 percentage points. For age group, the best score was 20 of 62, and its interval contained the 25\% chance level. These figures describe performance on the 11 held-out speakers. They do not describe how the pipeline behaves on a recording made on a new device or in a new environment, which is exactly the situation a user of the pipeline will meet, and which was not evaluated in this project.
+
+\section{Streamlit Dashboard: Voice Studio}
+\label{sec:dashboard}
+The dashboard/application was implemented as a Streamlit web application named Voice Studio. It reuses the saved scaler, feature list, and trained models of the notebook inference pipeline (Section~\ref{sec:newsample}) and adds interfaces for uploading or recording a voice, browsing datasets, comparing model performance, and training session models. As for the notebook pipeline, no new accuracy score is assigned to the dashboard: its predictions on individual recordings are demonstrations, and the quantitative evaluation remains the held-out test described earlier.
+
+Voice Studio is a single Python script built with Streamlit~\cite{streamlit} and started with \texttt{python -m streamlit run voice\_studio.py}. It reads the same saved artefacts as the notebook (the scaler, the 46-feature list, and the joblib model files) together with the feature table and the saved speaker-split information, so that its held-out evaluation uses the same 11 test speakers as this report. The application has five pages, summarized in Table~\ref{tab:dashboardpages}; Fig.~\ref{fig:dash_overview} shows the entry page.
+
+\begin{table}[!htb]
+\caption{Pages of the Voice Studio Dashboard}
+\label{tab:dashboardpages}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{l X}
+\toprule
+\textbf{Page} & \textbf{Function}\\
+\midrule
+Overview & Project clip and speaker counts, number of available models, held-out clip count, and links to the other pages\\
+Audio studio & Upload or record a voice, preview its waveform, choose a model, and view the predicted gender and age group\\
+Datasets & Browse the full, training, or held-out feature tables, or upload a feature CSV; run batch predictions and download them\\
+Model performance & Accuracy, macro F1-score, and confusion matrix of each model on the held-out speakers, for gender or age group\\
+Train & Train gender and age-group models from an uploaded labelled feature CSV and evaluate them on held-out speakers\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{dashboard_overview.png}
+\caption{Voice Studio dashboard: Overview page.}
+\label{fig:dash_overview}
+\end{figure}
+
+\subsection{Architecture and Data Flow}
+Voice Studio is implemented as a single script rather than as separate front-end and back-end code. The script serves the pages, loads the saved artefacts, and calls the same feature-extraction function as the notebook. Streamlit re-runs the script when the user interacts with a widget, so values that must survive between interactions, such as a model trained during the session, are held in per-session state \cite{streamlit}. Fig.~\ref{fig:dash_flow} shows the path of a recording through the Audio studio page, and Table~\ref{tab:dashconstants} lists the limits and constants stated for the application.
+
+\begin{figure}[!htb]
+\centering
+\small
+\fbox{\parbox{0.88\columnwidth}{\centering Upload (WAV, MP3, M4A, FLAC, OGG, WebM),\\16-kHz microphone recording, or sample file}}\\[1pt]
+$\downarrow$\\[1pt]
+\fbox{\parbox{0.88\columnwidth}{\centering Temporary directory;\\FFmpeg conversion to mono 16-kHz PCM}}\\[1pt]
+$\downarrow$\\[1pt]
+\fbox{\parbox{0.88\columnwidth}{\centering 46-feature extraction (same function\\as the notebook) and schema check}}\\[1pt]
+$\downarrow$\\[1pt]
+\fbox{\parbox{0.88\columnwidth}{\centering Saved scaler (where required)\\and selected model}}\\[1pt]
+$\downarrow$\\[1pt]
+\fbox{\parbox{0.88\columnwidth}{\centering Predicted gender and age group\\with model name and duration}}
+\caption{Path of a recording through the Audio studio page. The temporary files are deleted after feature extraction.}
+\label{fig:dash_flow}
+\end{figure}
+
+\begin{table}[!htb]
+\caption{Limits and Constants of the Audio Studio Page}
+\label{tab:dashconstants}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{l X}
+\toprule
+\textbf{Item} & \textbf{Value}\\
+\midrule
+Upload formats & WAV, MP3, M4A, FLAC, OGG, WebM\\
+Other inputs & Browser microphone (16 kHz); optional bundled sample file\\
+Maximum recording length & 45 seconds, one speaker\\
+FFmpeg conversion & Mono, 16-kHz PCM, 30-second time limit\\
+Waveform preview & First seconds of the audio, decoded at 4 kHz, drawn as peak bars\\
+Feature schema & 46 features, all finite\\
+Models offered & Five project models and a session-trained model\\
+Output & Gender and age-group labels, model name, duration\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Audio Studio}
+The Audio studio page accepts an uploaded WAV, MP3, M4A, FLAC, OGG, or WebM file, a recording made through the browser microphone at 16~kHz, or an optional bundled sample file. Recordings are limited to 45 seconds and one speaker. A waveform preview is drawn from the first seconds of the audio, which is decoded at 4~kHz and summarized as peak bars. When the user selects \emph{Analyze recording}, FFmpeg converts the audio to mono 16-kHz PCM with a 30-second time limit, and the same 46-feature function as in the notebook is applied. The resulting row must match the saved feature schema and contain only finite values; otherwise the page shows an error asking for a few seconds of clear voiced speech instead of imputing values. The user may choose any of the five project models, or a model trained during the session. The Logistic Regression file is a pipeline that already contains its scaler, so it receives the raw features; the other models receive features transformed by the saved scaler. The manually implemented SVM is evaluated from its saved weights: the sign of the linear score gives the gender, and the highest one-versus-rest score gives the age group. The page displays the predicted gender and age group together with the model name and recording duration; unlike the notebook, it shows labels only and not class probabilities (Fig.~\ref{fig:dash_audio}).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{dashboard_audio_studio.png}
+\caption{Voice Studio dashboard: Audio studio page with waveform preview and prediction panel.}
+\label{fig:dash_audio}
+\end{figure}
+
+\subsubsection{Typical Workflow}
+A prediction on this page follows five steps: (1) the user supplies a recording by upload, microphone, or the sample file; (2) the page shows a waveform preview; (3) the user selects one of the available models; (4) the user selects \emph{Analyze recording}, which runs conversion, feature extraction, and the schema check; and (5) the page shows the predicted gender and age group, the model name, and the recording duration, or an error message if the recording could not be processed.
+
+\subsubsection{Model-Specific Handling of the Features}
+The page must treat the saved models differently because they were saved in different forms. Table~\ref{tab:dashmodels} summarizes how each model receives the features and how its label is obtained. Writing $x$ for the scaled feature vector, the manual SVM decisions in the table are
+\begin{equation}
+\hat y_{\text{gender}}=\begin{cases}\text{Male}, & w^{T}x+b\ge 0\\ \text{Female}, & w^{T}x+b<0\end{cases}
+\end{equation}
+\begin{equation}
+\hat y_{\text{age}}=\arg\max_{k\in\{1,\dots,4\}}\left(w_k^{T}x+b_k\right),
+\end{equation}
+which matches the rule used in the notebook, where scores greater than or equal to zero are assigned to Male and the age group is the one whose one-versus-rest classifier returns the highest score.
+
+\begin{table}[!htb]
+\caption{How the Dashboard Applies Each Model}
+\label{tab:dashmodels}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{l X}
+\toprule
+\textbf{Model} & \textbf{Input and decision}\\
+\midrule
+Logistic Regression & Saved as a pipeline that contains its scaler, so it receives the raw features\\
+SVM (manual) & Receives scaled features; evaluated from saved weights: sign of the linear score for gender, highest one-versus-rest score for age group\\
+Decision Tree & Receives scaled features; saved classifier gives the label\\
+Random Forest & Receives scaled features; saved classifier gives the label\\
+XGBoost & Receives scaled features; saved classifier gives the label\\
+Session model & Trained on the Train page; selectable during the session only\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Datasets and Model Performance}
+The Datasets page validates that an uploaded CSV contains all 46 feature columns with finite numeric values, offers a template file, runs the selected model on every row, and provides the predictions as a downloadable CSV (Fig.~\ref{fig:dash_datasets}). The Model performance page computes accuracy, macro F1-score, and the confusion matrix of each saved model on the held-out speakers, and presents the scores as a bar chart and table (Fig.~\ref{fig:dash_performance}). If the Random Forest model files are not available, the page reads the saved scores and confusion-matrix images from the notebook outputs instead of recomputing them.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{dashboard_datasets.png}
+\caption{Voice Studio dashboard: Datasets page with feature preview and batch predictions.}
+\label{fig:dash_datasets}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{dashboard_performance.png}
+\caption{Voice Studio dashboard: Model performance page with held-out scores and confusion matrix.}
+\label{fig:dash_performance}
+\end{figure}
+
+\subsubsection{Dataset Sources and Batch Prediction}
+The page can show three feature tables: the full table (299 clips), the training table, and the held-out table, or it can use an uploaded CSV. An uploaded file is accepted only if all 46 feature columns are present and every value is finite; a template file is offered so that users can match the expected column names. The selected model is then applied to every row, and the resulting predictions can be downloaded as a CSV. Batch prediction therefore works on feature rows, not on audio: the audio must already have been converted into the 46 features.
+
+\subsubsection{Consistency of the Performance Page with This Report}
+The Model performance page evaluates the saved models on the saved speaker split, which is the same split of 11 test speakers and 62 test clips used in this report. Its accuracy and macro F1-score for each model, for gender or age group, are therefore expected to agree with Tables~\ref{tab:genderresults} and~\ref{tab:ageresults}, and its fall-back (reading saved notebook scores and confusion-matrix images when the Random Forest files are missing) uses the same notebook results.
+
+\subsection{Training on an Uploaded Dataset}
+The Train page lets a user fit new classifiers from a labelled CSV containing the 46 features plus \texttt{speaker\_id}, \texttt{gender}, and \texttt{age\_group}. The page checks that the labels belong to the project categories, that each speaker has a consistent label, and that every label has at least two distinct speakers. Speakers are divided into training and held-out groups with a grouped shuffle split (25\% held out, random state 42), repeating the draw up to 80 times until every label appears on both sides. One classifier is then fitted per target with fixed settings, and its accuracy, macro F1-score, and confusion matrix are displayed (Fig.~\ref{fig:dash_train}). The resulting model is kept in the browser session only, is not saved to disk, and can be selected on the Audio studio and Datasets pages during that session. These dashboard settings are simplified and differ from those of the notebook experiments (for example, 120 trees for Random Forest, a depth limit of six for Decision Tree, and the scikit-learn SVM implementation instead of the manual one). The Train page is therefore a demonstration tool, and its scores are not part of the results in Tables~\ref{tab:genderresults} and~\ref{tab:ageresults}.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{dashboard_train.png}
+\caption{Voice Studio dashboard: Train page with training setup and evaluation results.}
+\label{fig:dash_train}
+\end{figure}
+
+\subsubsection{Validation Rules and Split Procedure}
+Table~\ref{tab:trainrules} collects the checks and settings of the Train page. The speaker-grouped split follows the same principle as the notebook: all clips of a speaker stay on one side of the split, so the held-out score is measured on speakers that were not used for fitting. The requirement that each label has at least two distinct speakers is what makes it possible for every label to appear in both the training and held-out groups.
+
+\begin{table}[!htb]
+\caption{Validation Rules and Settings of the Train Page}
+\label{tab:trainrules}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{l X}
+\toprule
+\textbf{Item} & \textbf{Rule or setting}\\
+\midrule
+Required columns & 46 features, \texttt{speaker\_id}, \texttt{gender}, \texttt{age\_group}\\
+Label check & Labels must belong to the project categories\\
+Speaker check & Each speaker must have a consistent label\\
+Coverage check & Each label needs at least two distinct speakers\\
+Split & Grouped shuffle split, 25\% of speakers held out, random state 42\\
+Retries & Up to 80 draws until every label appears on both sides\\
+Classifiers & One per target, fixed settings (Random Forest 120 trees; Decision Tree depth limit 6; scikit-learn SVM)\\
+Persistence & Kept in the browser session only; not saved to disk\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Implementation Notes}
+Feature tables and loaded models are cached so that pages respond without reloading files, and the interface uses custom styling. Uploaded audio is written to a temporary directory only for conversion and feature extraction and is deleted afterwards; the application code does not store recordings permanently. File-format, duration, decoding, and missing-file problems are reported on the page as error messages.
+
+\subsection{Comparison of the Two Prediction Interfaces}
+Both interfaces use the same extraction function and saved scaler, so a recording is represented identically in the notebook, in the dashboard, and in the training table. They differ in scope, as Table~\ref{tab:interfaces} shows. In particular, the notebook performs the quality check, training-median imputation, and range check and reports probabilities, whereas the dashboard supports more models and input sources but rejects recordings with non-finite features and reports labels only.
+
+\begin{table}[!htb]
+\caption{Notebook Inference Versus Voice Studio Dashboard}
+\label{tab:interfaces}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{l X X}
+\toprule
+\textbf{Aspect} & \textbf{Notebook} & \textbf{Dashboard}\\
+\midrule
+Models & XGBoost, Random Forest, Decision Tree & All five models and a session-trained model\\
+Input & Files listed in a settings cell & Upload, microphone, or sample file\\
+Quality check & Warnings & Not applied\\
+Missing features & Training medians & Error message\\
+Range check & Five-spread warning & Not applied\\
+Output & Labels and probabilities & Labels only\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+One practical consequence of these differences is that the same recording can be accepted by one interface and rejected by the other. A recording whose pitch cannot be tracked (fewer than five voiced values) is repaired with training medians in the notebook, with a warning, whereas the dashboard shows an error and asks for a few seconds of clear voiced speech. Neither behaviour is a performance result; both are design choices that the future-work section proposes to align.
+
+\subsection{Application Scope and Cautions}
+The outputs of both interfaces are machine-learning estimates for the dataset's gender and age-group labels. They do not identify a person, determine an exact age, or verify personal information. Because the best age-group accuracy was about 32\%, the age-group output in particular should not be relied on. Neither interface has been evaluated on a labelled set of external recordings, and no usability study or response-time measurement was carried out; the demonstrations therefore show that the workflow operates end to end, not that it generalizes beyond the project test set.
+
+\section{Discussion}
+The principal finding is the difference between the two classification tasks. This difference is visible in both the accuracy values and the confusion matrices. The gender models performed better than the age-group models, but the gender results still leave room for improvement. The age task appears more difficult for this dataset, and the four age labels should not be assumed to have clear acoustic boundaries. Gender classification reached approximately 71\% accuracy, whereas the best age-group accuracy was approximately 32\%. Pitch statistics were among the most important Random Forest features and showed visible differences between the two gender labels in this dataset. However, age-group classification requires separating four broad categories whose voice characteristics overlap, and the test set contains only 11 speakers.
+
+The speaker-disjoint split is a strength because it prevents recordings from the same speaker appearing in both training and testing sets. It makes the test results more representative of generalization to unseen speakers than a random clip-level split would be. Nevertheless, the evaluation unit is the clip: the 62 test clips come from only 11 speakers. Thus, multiple clips from one test speaker contribute multiple observations to the reported metrics, and the small number of independent test speakers limits the precision of the estimates. The Wilson intervals in Table~\ref{tab:ci} make this limit explicit: even before accounting for the grouping of clips by speaker, the interval for the best gender accuracy spans about 22 percentage points, and the interval for the best age-group accuracy includes the chance level.
+
+The PCA results show that substantial dimensionality reduction is possible: 23 components retained 95.2\% of the variance. However, retaining variance does not guarantee improved class separation. The two-dimensional projections showed overlap, and the PCA-specific Logistic Regression check showed no gender-accuracy gain, although age accuracy increased in that separate experiment. K-Means likewise produced clusters with low agreement with the target labels. These findings suggest that the acoustic feature space does not naturally divide into the required gender and age categories under the current representation. This does not mean that PCA or K-Means are unsuccessful methods in general. It means that, with the features and recordings available in this project, the unsupervised groups did not match the labels used for the supervised tasks.
+
+The notebook documents systematic parameter searches for Logistic Regression, Decision Tree, and Random Forest. The SVM uses manually selected fixed training settings, and XGBoost uses a fixed parameter configuration rather than a documented search. Consequently, the instructor's requirement to tune all five models is not fully evidenced by the current notebook. This should be addressed in future work if the project is to claim complete tuning across all five algorithms.
+
+\section{Ethical Considerations and Responsible Use}
+Voice recordings are personal data, and a system that predicts gender and age group from them deserves explicit care. This section collects the points that follow from the project's own design and results.
+
+\textbf{Consent and identifiers.} The collection plan recorded a consent status for every recording, required guardian consent for participants under 18, and used speaker IDs instead of names as identifiers. The recordings were collected for the course project under the group's consent procedure. The report does not claim that the recordings may be shared outside the project.
+
+\textbf{Handling of new recordings.} In the dashboard, uploaded audio is written to a temporary directory only for conversion and feature extraction and is deleted afterwards, and models trained on the Train page stay in the browser session. The application code does not store recordings permanently.
+
+\textbf{Meaning of the labels.} The gender labels in the dataset are the two categories Female and Male, and the age labels are four broad bands. These are the categories used in this project, not a description of every possible identity or an exact age. A predicted label is a statistical estimate and should not be presented as a verified fact about a person.
+
+\textbf{Reliability and misuse.} With about 71\% gender accuracy and about 32\% age-group accuracy on the held-out speakers, the system makes frequent errors, and the age-group output in particular should not be used to make decisions about people. Applying such a system to a person's voice without that person's knowledge or consent would be inappropriate, and the interface should state that its outputs are estimates, as the future-work section recommends.
+
+\textbf{Younger speakers.} The Teen group (under 18) required guardian consent. Any extension of the dataset or the dashboard to younger speakers should keep that requirement and should treat predictions about them with the same restraint.
+
+\section{Limitations and Future Work}
+The main limitations are:
+\begin{itemize}
+\item The final dataset is small (51 speakers and 299 clips), and the test set contains only 11 speakers.
+\item The dataset contains English recordings collected with different phones and recording environments; these variations may affect acoustic features.
+\item The prompts include both read and spontaneous speech, so linguistic content and speaking style are not fully controlled.
+\item Broad age bands may contain substantial variation within each class, while neighbouring groups may have similar acoustic characteristics.
+\item Pitch tracking can produce octave errors or unreliable estimates for some clips. Peak normalization also means RMS features do not preserve original absolute recording loudness.
+\item SVM and XGBoost do not have a documented hyperparameter search in the submitted notebook.
+\item The new-sample prediction component was implemented, but its use on a single external recording should not be confused with a separate performance evaluation. The Voice Studio dashboard was implemented, but it has not been evaluated with labelled external recordings or in a user study, and its quality checks differ from those of the notebook pipeline.
+\item The reported accuracy intervals treat clips as independent, although clips from the same speaker are related; the actual uncertainty is larger than the clip-level intervals suggest.
+\end{itemize}
+
+Future work should expand the number of speakers, collect more recordings under standardized conditions, evaluate performance at speaker level in addition to clip level, and use group-aware validation consistently for all models. The SVM and XGBoost configurations should be tuned using only training speakers. Additional voice-quality and prosodic features may also be investigated. The implemented new-recording pipeline should be tested with a range of suitable recordings to check that file loading, feature extraction, scaling, and prediction work together correctly. The notebook pipeline and the Voice Studio dashboard should be aligned (quality checks, missing-value handling, and probability display) and tested with the same set of recordings, and the dashboard should state clearly that its outputs are estimates.
+
+\section{Summary of Work Completed}
+The work completed to date covers the main data-to-model experimental pipeline. The group established a collection plan and gathered English recordings from volunteers; organized speaker and clip metadata; converted and reviewed audio files; created a cleaned dataset; and extracted a fixed set of 46 acoustic features. The resulting feature table was explored through class distributions, descriptive statistics, outlier checks, and correlation analysis. The team then prepared label encodings and scaled numerical features, created a speaker-independent training and testing split, and implemented five supervised algorithms for both gender and age-group prediction. Their outputs were evaluated with accuracy, macro precision, macro recall, macro F1-score, classification reports, and confusion matrices.
+
+In addition to supervised learning, the group carried out Random Forest feature-importance analysis, PCA-based dimensionality reduction and visualization, and K-Means clustering with inertia, silhouette score, and post-hoc label agreement analysis. A new-sample prediction component was also implemented using the same feature-extraction and scaling workflow as training, and a Streamlit dashboard (Voice Studio) was built to accept uploaded or recorded voices, compare model performance, and train session models. Further work is required to validate the end-to-end workflow with external recordings and unseen speakers and to document usability testing.
+
+\section{Conclusion}
+This project implemented a group-collected voice dataset and an acoustic machine-learning workflow for gender and age-group classification. The final modelling table contained 299 clips from 51 speakers and 46 extracted features. A speaker-independent split was used, with no speaker overlap between the 40 training speakers and 11 test speakers. Among the five evaluated classifiers, Decision Tree, Random Forest, and XGBoost achieved the highest gender accuracy (70.97\%). SVM and XGBoost achieved the highest age-group accuracy (32.26\%). The low age-group scores, PCA visual overlap, and near-zero K-Means ARI values show that reliable age-group separation remains difficult with the current data and features. The study provides a complete experimental comparison for the available notebook outputs, while the new-sample prediction component and the Streamlit dashboard have been implemented and still require validation on external recordings.
+
+\section*{Acknowledgment}
+The authors acknowledge all 13 group members listed in Table~\ref{tab:members}, as well as the volunteers who provided voice recordings. The group collaboratively contributed to data collection, metadata preparation, audio processing, modelling, evaluation, dimensionality reduction, clustering, and documentation. The recordings were collected for the course project under the group's consent procedure.
+
+\begin{thebibliography}{99}
+\bibitem{davis1980mfcc} S. B. Davis and P. Mermelstein, ``Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences,'' \emph{IEEE Trans. Acoust., Speech, Signal Process.}, vol. 28, no. 4, pp. 357--366, Aug. 1980, doi: 10.1109/TASSP.1980.1163420.
+\bibitem{li2013agegender} M. Li, K. J. Han, and S. Narayanan, ``Automatic speaker age and gender recognition using acoustic and prosodic level information fusion,'' \emph{Computer Speech \& Language}, vol. 27, no. 1, pp. 151--167, 2013, doi: 10.1016/j.csl.2012.01.008.
+\bibitem{shagi2022pitch} G. U. Shagi and S. Aji, ``A machine learning approach for gender identification using statistical features of pitch in speeches,'' \emph{Applied Acoustics}, vol. 185, Art. no. 108392, 2022, doi: 10.1016/j.apacoust.2021.108392.
+\bibitem{cortes1995svm} C. Cortes and V. Vapnik, ``Support-vector networks,'' \emph{Machine Learning}, vol. 20, pp. 273--297, 1995, doi: 10.1007/BF00994018.
+\bibitem{breiman2001rf} L. Breiman, ``Random forests,'' \emph{Machine Learning}, vol. 45, pp. 5--32, 2001, doi: 10.1023/A:1010933404324.
+\bibitem{chen2016xgboost} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining}, 2016, pp. 785--794, doi: 10.1145/2939672.2939785.
+\bibitem{jolliffe2002pca} I. T. Jolliffe, \emph{Principal Component Analysis}, 2nd ed. New York, NY, USA: Springer, 2002, doi: 10.1007/b98835.
+\bibitem{macqueen1967kmeans} J. MacQueen, ``Some methods for classification and analysis of multivariate observations,'' in \emph{Proc. 5th Berkeley Symp. Mathematical Statistics and Probability}, vol. 1, 1967, pp. 281--297.
+\bibitem{rousseeuw1987silhouette} P. J. Rousseeuw, ``Silhouettes: A graphical aid to the interpretation and validation of cluster analysis,'' \emph{J. Comput. Appl. Math.}, vol. 20, pp. 53--65, 1987, doi: 10.1016/0377-0427(87)90125-7.
+\bibitem{mcfee2015librosa} B. McFee, C. Raffel, D. Liang, D. P. W. Ellis, M. McVicar, E. Battenberg, and O. Nieto, ``librosa: Audio and music signal analysis in Python,'' in \emph{Proc. 14th Python in Science Conf.}, 2015, pp. 18--25, doi: 10.25080/Majora-7b98e3ed-003.
+\bibitem{ffmpeg} FFmpeg Developers, ``FFmpeg,'' [Online]. Available: \url{https://ffmpeg.org}. Accessed: Nov. 17, 2026.
+\bibitem{streamlit} Streamlit Inc., ``Streamlit documentation,'' [Online]. Available: \url{https://docs.streamlit.io}. Accessed: Nov. 17, 2026.
+\bibitem{mauch2014pyin} M. Mauch and S. Dixon, ``pYIN: A fundamental frequency estimator using probabilistic threshold distributions,'' in \emph{Proc. IEEE Int. Conf. Acoustics, Speech and Signal Processing (ICASSP)}, 2014, pp. 659--663, doi: 10.1109/ICASSP.2014.6853678.
+\bibitem{breiman1984cart} L. Breiman, J. H. Friedman, R. A. Olshen, and C. J. Stone, \emph{Classification and Regression Trees}. Belmont, CA, USA: Wadsworth, 1984.
+\bibitem{burkhardt2010agender} F. Burkhardt, M. Eckert, W. Johannsen, and J. Stegmann, ``A database of age and gender annotated telephone speech,'' in \emph{Proc. 7th Int. Conf. Language Resources and Evaluation (LREC)}, Valletta, Malta, 2010.
+\bibitem{ardila2020commonvoice} R. Ardila \emph{et al.}, ``Common Voice: A massively-multilingual speech corpus,'' in \emph{Proc. 12th Int. Conf. Language Resources and Evaluation (LREC)}, Marseille, France, 2020, pp. 4218--4222.
+\bibitem{harris2020numpy} C. R. Harris \emph{et al.}, ``Array programming with NumPy,'' \emph{Nature}, vol. 585, pp. 357--362, 2020, doi: 10.1038/s41586-020-2649-2.
+\bibitem{mckinney2010pandas} W. McKinney, ``Data structures for statistical computing in Python,'' in \emph{Proc. 9th Python in Science Conf.}, 2010, pp. 56--61.
+\bibitem{virtanen2020scipy} P. Virtanen \emph{et al.}, ``SciPy 1.0: Fundamental algorithms for scientific computing in Python,'' \emph{Nature Methods}, vol. 17, pp. 261--272, 2020, doi: 10.1038/s41592-019-0686-2.
+\bibitem{hunter2007matplotlib} J. D. Hunter, ``Matplotlib: A 2D graphics environment,'' \emph{Comput. Sci. Eng.}, vol. 9, no. 3, pp. 90--95, 2007, doi: 10.1109/MCSE.2007.55.
+\bibitem{waskom2021seaborn} M. L. Waskom, ``seaborn: Statistical data visualization,'' \emph{J. Open Source Softw.}, vol. 6, no. 60, Art. no. 3021, 2021, doi: 10.21105/joss.03021.
+\bibitem{pedregosa2011sklearn} F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Mach. Learn. Res.}, vol. 12, pp. 2825--2830, 2011.
+\bibitem{wilson1927} E. B. Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{J. Amer. Statist. Assoc.}, vol. 22, no. 158, pp. 209--212, 1927, doi: 10.1080/01621459.1927.10502953.
+\bibitem{hubert1985ari} L. Hubert and P. Arabie, ``Comparing partitions,'' \emph{J. Classification}, vol. 2, no. 1, pp. 193--218, 1985, doi: 10.1007/BF01908075.
+\end{thebibliography}
+\balance
+\end{document}

@@ -1,0 +1,25 @@
+filename,speaker_id,gender,age,age_group,prompt_id,device,environment,duration_sec,collected_by,consent
+S12_1_R01.wav   ,S12_1,Male,17,Teen,R_01,Iphone 11,Room,2.18,Member12,yes
+S12_1_R02.wav   ,S12_1,Male,17,Teen,R_02,Iphone 11,Room,6.55,Member12,yes
+S12_1_R03.wav   ,S12_1,Male,17,Teen,R_03,Iphone 11,Room,5.46,Member12,yes
+S12_1_R04.wav   ,S12_1,Male,17,Teen,R_04,Iphone 11,Room,3.65,Member12,yes
+S12_1_R05.wav   ,S12_1,Male,17,Teen,R_05,Iphone 11,Room,6.06,Member12,yes
+S12_1_R06.wav   ,S12_1,Male,17,Teen,R_06,Iphone 11,Room,5.8,Member12,yes
+S12_2_R01.wav   ,S12_2,Female,21,Young,R_01,Samsung s25,Room,2.35,Member12,yes
+S12_2_R02.wav   ,S12_2,Female,21,Young,R_02,Samsung s25,Room,6.66,Member12,yes
+S12_2_R03.wav   ,S12_2,Female,21,Young,R_03,Samsung s25,Room,5.76,Member12,yes
+S12_2_R04.wav   ,S12_2,Female,21,Young,R_04,Samsung s25,Room,3.82,Member12,yes
+S12_2_R05.wav   ,S12_2,Female,21,Young,R_05,Samsung s25,Room,6.98,Member12,yes
+S12_2_R06.wav   ,S12_2,Female,21,Young,R_06,Samsung s25,Room,8.15,Member12,yes
+S12_3_R01.wav   ,S12_3,Male,31,Mid,R_01,Iphone 17 pro max,Room,5.9,Member12,yes
+S12_3_R02.wav   ,S12_3,Male,31,Mid,R_02,Iphone 17 pro max,Room,10.54,Member12,yes
+S12_3_R03.wav   ,S12_3,Male,31,Mid,R_03,Iphone 17 pro max,Room,8.87,Member12,yes
+S12_3_R04.wav   ,S12_3,Male,31,Mid,R_04,Iphone 17 pro max,Room,6.9,Member12,yes
+S12_3_R05.wav   ,S12_3,Male,31,Mid,R_05,Iphone 17 pro max,Room,8.71,Member12,yes
+S12_3_R06.wav   ,S12_3,Male,31,Mid,R_06,Iphone 17 pro max,Room,11.52,Member12,yes
+S12_4_R01.wav   ,S12_4,Female,52,Senior,R_01,Samsung Galaxy s22 ultra,Room,3.74,Member12,yes
+S12_4_R02.wav   ,S12_4,Female,52,Senior,R_02,Samsung Galaxy s22 ultra,Room,6.43,Member12,yes
+S12_4_R03.wav   ,S12_4,Female,52,Senior,R_03,Samsung Galaxy s22 ultra,Room,6.64,Member12,yes
+S12_4_R04.wav   ,S12_4,Female,52,Senior,R_04,Samsung Galaxy s22 ultra,Room,5.74,Member12,yes
+S12_4_R05.wav   ,S12_4,Female,52,Senior,R_05,Samsung Galaxy s22 ultra,Room,6.69,Member12,yes
+S12_4_R06.wav   ,S12_4,Female,52,Senior,R_06,Samsung Galaxy s22 ultra,Room,9.5,Member12,yes

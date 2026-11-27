@@ -1,0 +1,25 @@
+filename,speaker_id,gender,age,age_group,prompt_id,device,environment,duration_sec,collected_by,consent
+S13_1_R01.wav,S13_1,Male,11,Teen,R01,huawei honor x7,Quiet Room,4.31,Member_13,Yes
+S13_1_R02.wav,S13_1,Male,11,Teen,R02,huawei honor x7,Quiet Room,16.75,Member_13,Yes
+S13_1_R03.wav,S13_1,Male,11,Teen,R03,huawei honor x7,Quiet Room,13.83,Member_13,Yes
+S13_1_R04.wav,S13_1,Male,11,Teen,R04,huawei honor x7,Quiet Room,11.59,Member_13,Yes
+S13_1_R05.wav,S13_1,Male,11,Teen,R05,huawei honor x7,Quiet Room,8.07,Member_13,Yes
+S13_1_R06.wav,S13_1,Male,11,Teen,R06,huawei honor x7,Quiet Room,7.87,Member_13,Yes
+S13_2_R01.wav,S13_2,Female,19,Young,R01,iphone 6s,Quiet Room,7.71,Member_13,Yes
+S13_2_R02.wav,S13_2,Female,19,Young,R02,iphone 6s,Quiet Room,13.79,Member_13,Yes
+S13_2_R03.wav,S13_2,Female,19,Young,R03,iphone 6s,Quiet Room,15.63,Member_13,Yes
+S13_2_R04.wav,S13_2,Female,19,Young,R04,iphone 6s,Quiet Room,12.27,Member_13,Yes
+S13_2_R05.wav,S13_2,Female,19,Young,R05,iphone 6s,Quiet Room,11.31,Member_13,Yes
+S13_2_R06.wav,S13_2,Female,19,Young,R06,iphone 6s,Quiet Room,14.83,Member_13,Yes
+S13_3_R01.wav,S13_3,Male,31,Mid,R01,Redmi note 15,Quiet Room,8.23,Member_13,Yes
+S13_3_R02.wav,S13_3,Male,31,Mid,R02,Redmi note 15,Quiet Room,12.8,Member_13,Yes
+S13_3_R03.wav,S13_3,Male,31,Mid,R03,Redmi note 15,Quiet Room,12.84,Member_13,Yes
+S13_3_R04.wav,S13_3,Male,31,Mid,R04,Redmi note 15,Quiet Room,9.56,Member_13,Yes
+S13_3_R05.wav,S13_3,Male,31,Mid,R05,Redmi note 15,Quiet Room,11.65,Member_13,Yes
+S13_3_R06.wav,S13_3,Male,31,Mid,R06,Redmi note 15,Quiet Room,18.35,Member_13,Yes
+S13_4_R01.wav,S13_4,Female,51,Senior,R01,Redmi note 15,Quiet Room,4.35,Member_13,Yes
+S13_4_R02.wav,S13_4,Female,51,Senior,R02,Redmi note 15,Quiet Room,16.83,Member_13,Yes
+S13_4_R03.wav,S13_4,Female,51,Senior,R03,Redmi note 15,Quiet Room,12.67,Member_13,Yes
+S13_4_R04.wav,S13_4,Female,51,Senior,R04,Redmi note 15,Quiet Room,8.47,Member_13,Yes
+S13_4_R05.wav,S13_4,Female,51,Senior,R05,Redmi note 15,Quiet Room,16.19,Member_13,Yes
+S13_4_R06.wav,S13_4,Female,51,Senior,R06,Redmi note 15,Quiet Room,19.35,Member_13,Yes

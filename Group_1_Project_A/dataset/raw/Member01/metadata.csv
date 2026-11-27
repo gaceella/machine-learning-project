@@ -1,0 +1,25 @@
+﻿filename,speaker_id,gender,age,age_group,prompt_id,device,environment,duration_sec,collected_by,consent
+S01_1_R01.wav,S01_1,Male,13,Teen,R01,iphone,quiet room,2,Member01,yes
+S01_1_R02.wav,S01_1,Male,13,Teen,R02,iphone,quiet room,3,Member01,yes
+S01_1_R03.wav,S01_1,Male,13,Teen,R03,iphone,quiet room,4,Member01,yes
+S01_1_R04.wav,S01_1,Male,13,Teen,R04,iphone,quiet room,4,Member01,yes
+S01_1_R05.wav,S01_1,Male,13,Teen,R05,iphone,quiet room,10,Member01,yes
+S01_1_R06.wav,S01_1,Male,13,Teen,R06,iphone,quiet room,8,Member01,yes
+S01_2_R01.wav,S01_2,Female,23,Young,R01,iphone,quiet room,3,Member01,yes
+S01_2_R02.wav,S01_2,Female,23,Young,R02,iphone,quiet room,6,Member01,yes
+S01_2_R03.wav,S01_2,Female,23,Young,R03,iphone,quiet room,7,Member01,yes
+S01_2_R04.wav,S01_2,Female,23,Young,R04,iphone,quiet room,5,Member01,yes
+S01_2_R05.wav,S01_2,Female,23,Young,R05,iphone,quiet room,11,Member01,yes
+S01_2_R06.wav,S01_2,Female,23,Young,R06,iphone,quiet room,14,Member01,yes
+S01_3_R01.wav,S01_3,Male,38,Mid,R01,iphone,quiet room,3,Member01,yes
+S01_3_R02.wav,S01_3,Male,38,Mid,R02,iphone,quiet room,7,Member01,yes
+S01_3_R03.wav,S01_3,Male,38,Mid,R03,iphone,quiet room,8,Member01,yes
+S01_3_R04.wav,S01_3,Male,38,Mid,R04,iphone,quiet room,4,Member01,yes
+S01_3_R05.wav,S01_3,Male,38,Mid,R05,iphone,quiet room,11,Member01,yes
+S01_3_R06.wav,S01_3,Male,38,Mid,R06,iphone,quiet room,14,Member01,yes
+S01_4_R01.wav,S01_4,Female,54,Senior,R01,android,quiet room,3,Member01,yes
+S01_4_R02.wav,S01_4,Female,54,Senior,R02,android,quiet room,5,Member01,yes
+S01_4_R03.wav,S01_4,Female,54,Senior,R03,android,quiet room,5,Member01,yes
+S01_4_R04.wav,S01_4,Female,54,Senior,R04,android,quiet room,5,Member01,yes
+S01_4_R05.wav,S01_4,Female,54,Senior,R05,android,quiet room,9,Member01,yes
+S01_4_R06.wav,S01_4,Female,54,Senior,R06,android,quiet room,9,Member01,yes

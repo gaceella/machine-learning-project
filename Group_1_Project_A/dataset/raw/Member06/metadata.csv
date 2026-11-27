@@ -1,0 +1,25 @@
+filename,speaker_id,gender,age,age_group,prompt_id,device,environment,duration_sec,collected_by,consent
+S06_1_R01.wav,S06_1,Female,16,Teen,R_01,Samsung Galaxy A03,Quiet Room,4.73,member_06,yes
+S06_1_R02.wav,S06_1,Female,16,Teen,R_02,Samsung Galaxy A03,Quiet Room,10.09,member_06,yes
+S06_1_R03.wav,S06_1,Female,16,Teen,R_03,Samsung Galaxy A03,Quiet Room,6.01,member_06,yes
+S06_1_R04.wav,S06_1,Female,16,Teen,R_04,Samsung Galaxy A03,Quiet Room,4.36,member_06,yes
+S06_1_R05.wav,S06_1,Female,16,Teen,R_05,Samsung Galaxy A03,Quiet Room,8.77,member_06,yes
+S06_1_R06.wav,S06_1,Female,16,Teen,R_06,Samsung Galaxy A03,Quiet Room,19.05,member_06,yes
+S06_2_R01.wav,S06_2,Male,22,Young,R_01,Infinix Note10,Quiet Room,3.31,member_06,yes
+S06_2_R02.wav,S06_2,Male,22,Young,R_02,Infinix Note10,Quiet Room,7.87,member_06,yes
+S06_2_R03.wav,S06_2,Male,22,Young,R_03,Infinix Note10,Quiet Room,6.03,member_06,yes
+S06_2_R04.wav,S06_2,Male,22,Young,R_04,Infinix Note10,Quiet Room,5.21,member_06,yes
+S06_2_R05.wav,S06_2,Male,22,Young,R_05,Infinix Note10,Quiet Room,11.36,member_06,yes
+S06_2_R06.wav,S06_2,Male,22,Young,R_06,Infinix Note10,Quiet Room,11.43,member_06,yes
+S06_3_R01.wav,S06_3,Female,30,Mid,R_01,Samsung Galaxy A45 5G,Quiet Room,3.95,member_06,yes
+S06_3_R02.wav,S06_3,Female,30,Mid,R_02,Samsung Galaxy A45 5G,Quiet Room,7.83,member_06,yes
+S06_3_R03.wav,S06_3,Female,30,Mid,R_03,Samsung Galaxy A45 5G,Quiet Room,6.39,member_06,yes
+S06_3_R04.wav,S06_3,Female,30,Mid,R_04,Samsung Galaxy A45 5G,Quiet Room,5.25,member_06,yes
+S06_3_R05.wav,S06_3,Female,30,Mid,R_05,Samsung Galaxy A45 5G,Quiet Room,8.43,member_06,yes
+S06_3_R06.wav,S06_3,Female,30,Mid,R_06,Samsung Galaxy A45 5G,Quiet Room,9.17,member_06,yes
+S06_4_R01.wav,S06_4,Male,73,Senior,R_01,Vivo Y27,Sitting Area,5.36,member_06,yes
+S06_4_R02.wav,S06_4,Male,73,Senior,R_02,Vivo Y27,Sitting Area,8.15,member_06,yes
+S06_4_R03.wav,S06_4,Male,73,Senior,R_03,Vivo Y27,Sitting Area,8.04,member_06,yes
+S06_4_R04.wav,S06_4,Male,73,Senior,R_04,Vivo Y27,Sitting Area,5.63,member_06,yes
+S06_4_R05.wav,S06_4,Male,73,Senior,R_05,Vivo Y27,Sitting Area,12.03,member_06,yes
+S06_4_R06.wav,S06_4,Male,73,Senior,R_06,Vivo Y27,Sitting Area,12.22,member_06,yes

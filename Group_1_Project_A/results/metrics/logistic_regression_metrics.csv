@@ -1,0 +1,3 @@
+model,task,accuracy,precision_weighted,recall_weighted,f1_weighted,precision_macro,recall_macro,f1_macro,best_cv_f1_macro,best_parameters
+Logistic Regression,gender,0.6935483870967742,0.7167869269949065,0.6935483870967742,0.6899374097255657,0.7116228070175439,0.7016718913270638,0.6915422885572139,0.8629453287095379,"{""classifier__C"": 0.01, ""classifier__class_weight"": ""balanced"", ""classifier__solver"": ""lbfgs""}"
+Logistic Regression,age_group,0.24193548387096775,0.2539448030746842,0.24193548387096775,0.2465006397980628,0.2530274002313476,0.24787396019013666,0.24894732086382937,0.30835180470325885,"{""classifier__C"": 10.0, ""classifier__class_weight"": ""balanced"", ""classifier__solver"": ""lbfgs""}"

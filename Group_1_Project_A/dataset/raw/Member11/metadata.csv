@@ -1,0 +1,25 @@
+filename,speaker_id,gender,age,age_group,prompt_id,device,environment,duration_sec,collected_by,consent
+S11_1_R01.wav   ,S11_1,Male,16,Teen,R_01,Redmi 13,quite room,2.18,Member11,yes
+S11_1_R02.wav   ,S11_1,Male,16,Teen,R_02,Redmi 14,quite room,6.55,Member11,yes
+S11_1_R03.wav   ,S11_1,Male,16,Teen,R_03,Redmi 15,quite room,5.46,Member11,yes
+S11_1_R04.wav   ,S11_1,Male,16,Teen,R_04,Redmi 16,quite room,3.65,Member11,yes
+S11_1_R05.wav   ,S11_1,Male,16,Teen,R_05,Redmi 17,quite room,6.06,Member11,yes
+S11_1_R06.wav   ,S11_1,Male,16,Teen,R_06,Redmi 18,quite room,5.8,Member11,yes
+S11_2_R01.wav   ,S11_2,Female,19,Young,R_01,Redmi 19,quite room,2.35,Member11,yes
+S11_2_R02.wav   ,S11_2,Female,19,Young,R_02,Redmi 20,quite room,6.66,Member11,yes
+S11_2_R03.wav   ,S11_2,Female,19,Young,R_03,Redmi 21,quite room,5.76,Member11,yes
+S11_2_R04.wav   ,S11_2,Female,19,Young,R_04,Redmi 22,quite room,3.82,Member11,yes
+S11_2_R05.wav   ,S11_2,Female,19,Young,R_05,Redmi 23,quite room,6.98,Member11,yes
+S11_2_R06.wav   ,S11_2,Female,19,Young,R_06,Redmi 24,quite room,8.15,Member11,yes
+S11_3_R01.wav   ,S11_3,Male,36,Mid,R_01,Samsung Galaxy A45 5G,quite class room,5.9,Member11,yes
+S11_3_R02.wav   ,S11_3,Male,36,Mid,R_02,Samsung Galaxy A45 5G,quite class room,10.54,Member11,yes
+S11_3_R03.wav   ,S11_3,Male,36,Mid,R_03,Samsung Galaxy A45 5G,quite class room,8.87,Member11,yes
+S11_3_R04.wav   ,S11_3,Male,36,Mid,R_04,Samsung Galaxy A45 5G,quite class room,6.9,Member11,yes
+S11_3_R05.wav   ,S11_3,Male,36,Mid,R_05,Samsung Galaxy A45 5G,quite class room,8.71,Member11,yes
+S11_3_R06.wav   ,S11_3,Male,36,Mid,R_06,Samsung Galaxy A45 5G,quite class room,11.52,Member11,yes
+S11_4_R01.wav   ,S11_4,Female,56,Senior,R_01,Samsung Galaxy A45 5G,quite room,3.74,Member11,yes
+S11_4_R02.wav   ,S11_4,Female,56,Senior,R_02,Samsung Galaxy A45 5G,quite room,6.43,Member11,yes
+S11_4_R03.wav   ,S11_4,Female,56,Senior,R_03,Samsung Galaxy A45 5G,quite room,6.64,Member11,yes
+S11_4_R04.wav   ,S11_4,Female,56,Senior,R_04,Samsung Galaxy A45 5G,quite room,5.74,Member11,yes
+S11_4_R05.wav   ,S11_4,Female,56,Senior,R_05,Samsung Galaxy A45 5G,quite room,6.69,Member11,yes
+S11_4_R06.wav   ,S11_4,Female,56,Senior,R_06,Samsung Galaxy A45 5G,quite room,9.5,Member11,yes

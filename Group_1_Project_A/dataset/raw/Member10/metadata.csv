@@ -1,0 +1,25 @@
+﻿filename,speaker_id,gender,age,age_group,prompt_id,device,environment,duration_sec,collected_by,consent
+S10_1_R01.wav,S10_1,Female,17,Teen,R01,Pixel 6 Pro,quiet room,5,Member10,yes
+S10_1_R02.wav,S10_1,Female,17,Teen,R02,Pixel 6 Pro,quiet room,9,Member10,yes
+S10_1_R03.wav,S10_1,Female,17,Teen,R03,Pixel 6 Pro,quiet room,6,Member10,yes
+S10_1_R04.wav,S10_1,Female,17,Teen,R04,Pixel 6 Pro,quiet room,4,Member10,yes
+S10_1_R05.wav,S10_1,Female,17,Teen,R05,Pixel 6 Pro,quiet room,4,Member10,yes
+S10_1_R06.wav,S10_1,Female,17,Teen,R06,Pixel 6 Pro,quiet room,10,Member10,yes
+S10_2_R01.wav,S10_2,Male,19,Young,R01,iPhone 11,quiet room,5,Member10,yes
+S10_2_R02.wav,S10_2,Male,19,Young,R02,iPhone 11,quiet room,7,Member10,yes
+S10_2_R03.wav,S10_2,Male,19,Young,R03,iPhone 11,quiet room,7,Member10,yes
+S10_2_R04.wav,S10_2,Male,19,Young,R04,iPhone 11,quiet room,4,Member10,yes
+S10_2_R05.wav,S10_2,Male,19,Young,R05,iPhone 11,quiet room,4,Member10,yes
+S10_2_R06.wav,S10_2,Male,19,Young,R06,iPhone 11,quiet room,9,Member10,yes
+S10_3_R01.wav,S10_3,Female,41,Mid,R01,Pixel 6 Pro,office,3,Member10,yes
+S10_3_R02.wav,S10_3,Female,41,Mid,R02,Pixel 6 Pro,office,9,Member10,yes
+S10_3_R03.wav,S10_3,Female,41,Mid,R03,Pixel 6 Pro,office,8,Member10,yes
+S10_3_R04.wav,S10_3,Female,41,Mid,R04,Pixel 6 Pro,office,4,Member10,yes
+S10_3_R05.wav,S10_3,Female,41,Mid,R05,Pixel 6 Pro,office,5,Member10,yes
+S10_3_R06.wav,S10_3,Female,41,Mid,R06,Pixel 6 Pro,office,3,Member10,yes
+S10_4_R01.wav,S10_4,Male,51,Senior,R01,iPhone 11,office,3,Member10,yes
+S10_4_R02.wav,S10_4,Male,51,Senior,R02,iPhone 11,office,9,Member10,yes
+S10_4_R03.wav,S10_4,Male,51,Senior,R03,iPhone 11,office,7,Member10,yes
+S10_4_R04.wav,S10_4,Male,51,Senior,R04,iPhone 11,office,4,Member10,yes
+S10_4_R05.wav,S10_4,Male,51,Senior,R05,iPhone 11,office,4,Member10,yes
+S10_4_R06.wav,S10_4,Male,51,Senior,R06,iPhone 11,office,4,Member10,yes

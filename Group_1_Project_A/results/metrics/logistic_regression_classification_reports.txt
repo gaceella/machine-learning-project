@@ -1,0 +1,44 @@
+
+============================================================
+LOGISTIC REGRESSION - GENDER
+============================================================
+Best parameters: {'classifier__C': 0.01, 'classifier__class_weight': 'balanced', 'classifier__solver': 'lbfgs'}
+Best CV macro F1: 0.8629
+Accuracy: 0.6935
+
+              precision    recall  f1-score   support
+
+      Female       0.63      0.83      0.72        29
+        Male       0.79      0.58      0.67        33
+
+    accuracy                           0.69        62
+   macro avg       0.71      0.70      0.69        62
+weighted avg       0.72      0.69      0.69        62
+
+Confusion matrix:
+[[24  5]
+ [14 19]]
+
+============================================================
+LOGISTIC REGRESSION - AGE_GROUP
+============================================================
+Best parameters: {'classifier__C': 10.0, 'classifier__class_weight': 'balanced', 'classifier__solver': 'lbfgs'}
+Best CV macro F1: 0.3084
+Accuracy: 0.2419
+
+              precision    recall  f1-score   support
+
+        Teen       0.44      0.39      0.41        18
+       Young       0.21      0.18      0.19        17
+         Mid       0.05      0.06      0.06        16
+      Senior       0.31      0.36      0.33        11
+
+    accuracy                           0.24        62
+   macro avg       0.25      0.25      0.25        62
+weighted avg       0.25      0.24      0.25        62
+
+Confusion matrix:
+[[ 7  5  4  2]
+ [ 3  3 10  1]
+ [ 5  4  1  6]
+ [ 1  2  4  4]]
